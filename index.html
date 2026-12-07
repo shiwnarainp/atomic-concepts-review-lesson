@@ -565,6 +565,7 @@ h3.subh{margin:18px 0 0}.wide>.stack,.wide>.note{align-self:start}
  #printReport .pr-fig svg{max-width:100%;max-height:150px}
  @page{margin:12mm}
 }
+@media print{.calcpanel{display:none!important}}
 </style>
 
 
@@ -575,6 +576,7 @@ h3.subh{margin:18px 0 0}.wide>.stack,.wide>.note{align-self:start}
     <select id="modeSel" hidden aria-hidden="true"><option value="45">45</option></select>
     <label class="small muted" for="lvlSel">Level</label><select id="lvlSel"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
     <button class="btn ghost sm" id="printBtn" aria-expanded="false">PRINT</button>
+    <button class="btn ghost sm" id="calcBtn" aria-expanded="false" aria-controls="calcPanel">🧮 Calculator</button>
     <button class="btn ghost sm" id="glossBtn" aria-expanded="false">Glossary</button>
     <button class="btn ghost sm" id="readBtn" aria-pressed="false">Read aloud: off</button>
     <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
@@ -1103,6 +1105,37 @@ const DONE={m1:m1Done,m2:m2Done,m3:m3Done,m4:m4Done,m5:m5Done};
 const VIEWS={m1:[m1,m1w],m2:[m2,m2w],m3:[m3,m3w],m4:[m4,m4w],m5:[m5,m5w]};
 
 window.PRINT_HOME='https://shiwnarainp.github.io/atomic-concepts-review-lesson/';
+
+/* ---------- calculator (exact decimals, shows the full display like a real calculator) ---------- */
+const CALC={hist:[],ans:null,expr:''};
+function normCalc(t){return String(t).toUpperCase().replace(/\s+/g,'').replace(/[×X·]10\^/g,'E').replace(/\*10\^/g,'E').replace(/[×X·]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/EE/g,'E')}
+function calcEval(src,ans){const s=normCalc(src);let i=0;if(!s)throw 'empty';const lim=v=>v.s>60?dRound(v,60):v;
+ const num=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/);if(!m)throw 'syntax';i+=m[0].length;return toDec(parseNum(m[1]+(m[2]?'e'+m[2].slice(1):'')))};
+ const atom=()=>{const c=s[i];if(c==='('){i++;const v=expr();if(s[i]!==')')throw 'syntax';i++;return v}if(c==='-'){i++;const v=atom();return {n:-v.n,s:v.s}}if(c==='+'){i++;return atom()}if(s.startsWith('ANS',i)){i+=3;if(!ans)throw 'noans';return ans}return num()};
+ const term=()=>{let v=atom();while(s[i]==='*'||s[i]==='/'||s[i]==='('||(s[i]&&s.startsWith('ANS',i))){const o=s[i]==='*'||s[i]==='/'?s[i++]:'*',r=atom();if(o==='/'){if(r.n===0n)throw 'div0';v=lim(dDiv(v,r))}else v=lim(dMul(v,r))}return v};
+ const expr=()=>{let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++],r=term();v=o==='+'?dAdd(v,r):dSub(v,r)}return v};
+ const v=expr();if(i!==s.length)throw 'syntax';return v}
+function calcShow(v){if(v.n===0n)return '0';const r=roundSig(v,10).dec,e=msd(r),neg=r.n<0n;let d=(neg?-r.n:r.n).toString().replace(/0+$/,'')||'0';
+ if(e>=10||e<=-6){const m=d[0]+(d.length>1?'.'+d.slice(1):'');return (neg?'−':'')+m+' × 10'+supStr(e)}
+ let s=dStr(r).replace('-','−');if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s}
+function calcPanelHTML(){return `<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Calculator</h3><button class="btn ghost sm" id="calcClose" aria-label="Close calculator">✕</button></div>
+ <input id="calcIn" class="calcin" aria-label="Calculator expression. Type, then press Enter." placeholder="e.g. (12.5+3.42)/2.0" value="${esc(CALC.expr)}" autocomplete="off" spellcheck="false" inputmode="decimal">
+ <div class="calcout" id="calcOut" aria-live="polite">${CALC.hist.length?esc(CALC.hist[0].show):'0'}</div>
+ <div class="calckeys">${[['7'],['8'],['9'],['÷','/','divide'],['4'],['5'],['6'],['×','*','times'],['1'],['2'],['3'],['−','-','minus'],['0'],['.','.','decimal point'],['(−)','-','negative'],['+','+','plus'],['(','(','open parenthesis'],[')',')','close parenthesis'],['EE','E','times ten to the power'],['Ans','Ans','previous answer'],['C','C','clear'],['⌫','BK','backspace'],['=','=','equals']].map(([l,v,a])=>`<button type="button" class="ck ${l==='='?'eq':''} ${/[÷×−+]/.test(l)&&l.length===1?'op':''}" data-ck="${esc(v||l)}" aria-label="${a||l}">${l}</button>`).join('')}</div>
+ <div class="calchist">${CALC.hist.length?CALC.hist.map((h,i)=>`<button type="button" class="ch" data-ch="${i}" title="Insert this full value"><span>${esc(h.expr)}</span><b>= ${esc(h.show)}</b></button>`).join(''):'<p class="small muted" style="margin:0">Your calculations will be listed here.</p>'}</div>
+ <p class="small muted" style="margin:0">A calculator doesn’t know about significant figures: it drops trailing zeros (2.50 shows as 2.5) and shows extra digits. <b>You</b> decide the precision. <b>Ans</b> keeps every digit, so you don’t round intermediate values.</p>`}
+function calcRender(){const p=$('#calcPanel');if(!p||p.hidden)return;const f=document.activeElement&&document.activeElement.id==='calcIn';p.innerHTML=calcPanelHTML();calcWire();if(f){const i=$('#calcIn');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function calcDo(){const out=$('#calcOut');try{const v=calcEval(CALC.expr,CALC.ans);const show=calcShow(v);CALC.ans=v;CALC.hist.unshift({expr:CALC.expr.replace(/\*/g,'×').replace(/\//g,'÷'),show,full:(t=>t.includes('.')?t.replace(/0+$/,'').replace(/\.$/,''):t)(dStr(v.s>20?dRound(v,20):v))});CALC.hist=CALC.hist.slice(0,8);CALC.expr='';calcRender()}
+ catch(e){out.textContent=e==='div0'?'Error: cannot divide by zero':e==='noans'?'Error: no previous answer yet':e==='empty'?'0':'Error: check the expression';out.classList.add('err');setTimeout(()=>out.classList.remove('err'),900)}}
+function calcKey(k){const i=$('#calcIn');if(k==='=')return calcDo();if(k==='C'){CALC.expr='';calcRender();return}if(k==='BK'){CALC.expr=CALC.expr.slice(0,-1);calcRender();return}
+ if(k==='Ans'&&CALC.ans==null){$('#calcOut').textContent='Error: no previous answer yet';return}
+ if(/^[+\-*/]$/.test(k)&&CALC.expr===''&&CALC.ans!=null&&k!=='-')CALC.expr='Ans';CALC.expr+=k;calcRender()}
+function calcWire(){const i=$('#calcIn');i.oninput=()=>{CALC.expr=i.value};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();CALC.expr=i.value;calcDo()}else if(e.key==='Escape'){calcToggle(false)}};
+ $$('[data-ck]').forEach(b=>b.onclick=()=>calcKey(b.dataset.ck));$$('[data-ch]').forEach(b=>b.onclick=()=>{CALC.expr+=CALC.hist[+b.dataset.ch].full;calcRender();$('#calcIn').focus()});
+ $('#calcClose').onclick=()=>calcToggle(false)}
+function calcToggle(on){let p=$('#calcPanel');if(!p){p=document.createElement('div');p.id='calcPanel';p.className='calcpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Calculator');p.hidden=true;document.body.appendChild(p)}
+ p.hidden=!on;$('#calcBtn').setAttribute('aria-expanded',String(on));if(on){p.innerHTML=calcPanelHTML();calcWire();$('#calcIn').focus()}else $('#calcBtn').focus()}
+$('#calcBtn').onclick=()=>{const p=$('#calcPanel');calcToggle(!p||p.hidden)};
 
 /* ---------- chrome ---------- */
 const visMods=()=>MODSF();
