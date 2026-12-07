@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Atomic Concepts Review Lesson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;700&display=swap">
+<style>
+/* Atomic Concepts Review Lesson: 10–15 min; atomic model timeline, subatomic particles, atom builder, atomic number / mass number / isotopes, Regents practice; module rail on top; large digit buttons (significant = solid fill + underline, not significant = dashed outline + dimmed: shape, not only color); exact decimal arithmetic; each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
+:root{
+  color-scheme:dark;
+  --bg:#0b1020; --bg2:#10172b; --panel:#141c33; --panel2:#1a2440; --ink:#e9edf8; --muted:#9ba6c4; --line:#2a3657;
+  --accent:#a5b4fc; --accent-ink:#1e1b4b; --glow:rgba(165,180,252,.22); --pt:#5eead4; --water:rgba(125,211,252,.35); --pos:#ffb547; --neg:#c4a3ff; --dens:#d6dbe6;
+  --pro:#ff5a5f; --neu:#4f8dff; --ele:#c9d1dd;
+  --cat:#ffb547; --cat-soft:rgba(255,181,71,.16); --an:#c4a3ff; --an-soft:rgba(196,163,255,.16);
+  --ok:#5fdc8f; --ok-soft:#12321f; --no:#ff7b7b; --no-soft:#3b1b20; --warn-soft:#3a2e12;
+  --bg-glow:#1d2a55; --stage-hi:#1a2446; --bulb:#ffe066;
+  --particle-edge:#0b1020; --shadow:rgba(0,0,0,.4);
+  --display:"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:"Red Hat Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+    --accent:#4338ca; --accent-ink:#ffffff; --glow:rgba(67,56,202,.12); --pt:#0d9488; --water:rgba(3,105,161,.22); --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058;
+    --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+    --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+    --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+    --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+    --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+  --accent:#4338ca; --accent-ink:#ffffff; --glow:rgba(67,56,202,.12); --pt:#0d9488; --water:rgba(3,105,161,.22); --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058;
+  --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+  --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+  --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+  --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+  --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 500px at 80% -10%,var(--bg-glow) 0%,transparent 60%),var(--bg);background-color:var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.4vw,3rem);font-weight:900;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:900}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;line-height:1.2}
+.btn:hover{box-shadow:0 0 0 4px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.ghost[aria-pressed="true"]{border-color:var(--accent);background:var(--glow)}
+.btn.sm{padding:5px 10px;font-size:.86rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+select,input[type=text],input:not([type]){background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=text],input:not([type]){font-family:var(--mono);font-size:1rem;width:100%}
+input.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+input.no{border-color:var(--no);background:var(--no-soft)}
+input:disabled{opacity:1}
+input[type=range]{accent-color:var(--accent);width:100%}
+textarea{width:100%;min-height:150px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:.84rem;color:var(--ink)}
+.top{padding-block:24px 4px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top .sub{color:var(--muted);max-width:60ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.goals{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:10px 16px}
+.goals summary{cursor:pointer;font-weight:700}
+.goals .g{display:grid;gap:10px;margin-top:10px;max-width:80ch}
+.goals ol{margin:4px 0 0;padding-left:22px}
+.rail{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.rail button{flex:none;display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:118px}
+.rail .n{font-family:var(--mono);font-size:.7rem;color:var(--muted)} .rail .t{font-weight:700;font-size:.92rem}
+.rail button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.rail button.done .n{color:var(--ok)}
+.progress{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.progress .bar{flex:1 1 220px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok))}
+.progress .lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+main section{display:grid;gap:18px;margin-top:22px}
+.shead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.shead .t{display:grid;gap:6px;max-width:74ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.alt{background:var(--panel2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media (max-width:880px){.grid2,.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--accent);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0}
+.note.mis{border-left-color:var(--no)} .note.ok{border-left-color:var(--ok)}
+.brief{border:1px solid var(--accent);background:linear-gradient(135deg,var(--glow),transparent 70%);border-radius:var(--r);padding:14px 18px;display:grid;gap:6px}
+.keyidea{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.94rem}
+.fb{min-height:1.4em;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+.hint{background:var(--warn-soft);padding:8px 12px;border-radius:8px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .badge.no{background:var(--no-soft);color:var(--no);border-color:transparent}
+.starter{font-size:.88rem;color:var(--muted);font-style:italic}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+thead th{background:var(--panel2)}
+td input{max-width:120px;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.dot.p{background:var(--pro)} .dot.n{background:var(--neu)} .dot.e{background:var(--ele)}
+.caption{font-size:.83rem;color:var(--muted)}
+.stage{background:radial-gradient(circle at 50% 46%,var(--stage-hi),var(--bg2) 72%);border:1px solid var(--line);border-radius:var(--r);padding:6px;min-width:0}
+svg text{font-family:var(--mono),monospace}
+.fields .fld{align-content:end}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ro{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px}
+.ro span{font-size:.76rem;color:var(--muted)} .ro b{font-family:var(--mono);font-size:1.15rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:.84rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;font-size:.88rem}
+.chips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+fieldset.mc{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;margin:0;min-width:0}
+fieldset.mc legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--panel2)}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+.big{font-family:var(--mono);font-size:1.6rem;font-weight:700}
+.eq{font-family:var(--mono);font-size:1.02rem}
+.term{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline dotted;cursor:help;font:inherit}
+.tip{position:absolute;z-index:30;max-width:280px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.88rem;box-shadow:0 10px 30px var(--shadow)}
+.mini{display:grid;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:320px}
+.fq{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px;display:grid;gap:10px;min-width:0}
+.fq.ok{border-color:var(--ok)} .fq.no{border-color:var(--no)}
+.fq .qh{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.fq .qn{font-family:var(--mono);color:var(--accent);font-weight:700}
+.fq .exp{background:var(--no-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.scoreline{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{width:40px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-family:var(--mono);font-weight:700}
+.qchips button.ok{color:var(--ok);border-color:var(--ok)} .qchips button.no{color:var(--no);border-color:var(--no)}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(38px,1fr));gap:5px;max-width:540px}
+.ptable .gh{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-align:center;align-self:end}
+.elb{border:1px solid var(--line);border-top-width:5px;background:var(--panel2);border-radius:8px;padding:3px 2px;display:grid;justify-items:center;cursor:pointer;min-height:50px;line-height:1.1}
+.elb .z{font-family:var(--mono);font-size:.62rem;color:var(--muted)} .elb .s{font-family:var(--display);font-weight:900;font-size:1.05rem}
+.elb.metal{border-top-color:var(--cat)} .elb.nonmetal{border-top-color:var(--an)} .elb.noble{border-top-color:var(--muted)} .elb.metalloid{border-top-color:var(--ok)}
+.elb[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.elb.seen .z::after{content:" •";color:var(--accent)}
+.gap{visibility:hidden}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.keyrow i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:5px;vertical-align:2px}
+svg.atom{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+svg.lewis{width:150px;height:auto;display:block}
+svg.big{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+svg.big .mv{cursor:grab}
+svg.big .mv:focus{outline:none} svg.big .mv:focus circle,svg.big .tgt:focus .ring{stroke:var(--accent);stroke-width:4}
+svg.big .tgt{cursor:pointer} svg.big .tgt:focus{outline:none}
+.sel circle{stroke:var(--accent)!important;stroke-width:4!important}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.ion{display:inline-grid;place-items:center;min-width:58px;height:58px;padding:0 6px;border-radius:30px;font-family:var(--mono);font-weight:700;font-size:1.02rem;border:3px solid;background:var(--panel2);color:var(--ink);cursor:grab;line-height:1}
+.ion small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);margin-top:2px}
+.ion.cat{border-color:var(--cat);background:var(--cat-soft)} .ion.an{border-color:var(--an);background:var(--an-soft)}
+.ion[aria-pressed="true"]{box-shadow:0 0 0 4px var(--glow)}
+.ion.sm{min-width:44px;height:44px;font-size:.86rem;cursor:default}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:120px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:center}
+.zone.over{border-color:var(--accent);background:var(--glow)}
+.zone .ph{color:var(--muted);font-size:.9rem}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.counter{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.counter .cb{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-weight:900;font-size:1.1rem;cursor:pointer}
+.counter .cb:disabled{opacity:.4;cursor:not-allowed}
+.counter b{font-family:var(--mono);font-size:1.4rem;min-width:1.4em;text-align:center}
+.netbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.net{font-family:var(--display);font-size:2.3rem;font-weight:900;line-height:1}
+.net.zero{color:var(--ok)} .net.off{color:var(--no)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:.84rem}
+.steps4 span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--muted)}
+.steps4 span.ok{border-color:var(--ok);color:var(--ok)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.84rem}
+.tchips button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.tchips button.ok{color:var(--ok);border-color:var(--ok)}
+.condgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.condgrid{grid-template-columns:minmax(0,1fr)}}
+.cond{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:12px;display:grid;gap:8px;align-content:start}
+.cond.ok{border-color:var(--ok)} .cond.no{border-color:var(--no)}
+.cond svg{width:100%;height:auto;display:block}
+@keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(7px,-5px)}66%{transform:translate(-6px,4px)}100%{transform:translate(4px,6px)}}
+.mob{animation:drift 2.2s ease-in-out infinite alternate;transform-box:fill-box}
+.shiftg{transition:transform .9s ease}
+.glosspanel{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.glossterms{display:flex;flex-wrap:wrap;gap:6px}
+.glossterms button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:.86rem}
+.glossterms button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.glossdef{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border-radius:10px;padding:10px 14px}
+.m2t th,.m2t td{padding:4px 5px;font-size:.88rem}
+.m2t td input{max-width:58px;padding:5px 6px}
+.m2t select{padding:5px 4px}
+.fq>.btn,.fq>div>.btn{justify-self:start}
+.formula{font-family:var(--mono);font-size:1.5rem;font-weight:700}
+body.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mbank{display:flex;flex-wrap:wrap;gap:8px}
+.mbank button{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);cursor:grab;font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.mbank button small{font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--muted)}
+.mbank button:hover{border-color:var(--accent)}
+svg.big .atm{cursor:grab} svg.big .bh{cursor:pointer}
+svg.big .atm:focus,svg.big .bh:focus{outline:none} svg.big .atm:focus .fr,svg.big .bh:focus .fr{stroke:var(--accent);stroke-width:3}
+.alist{display:grid;gap:4px;font-size:.88rem}
+.alist div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:var(--bg2)}
+.alist .ok{color:var(--ok)} .alist .under{color:var(--cat)} .alist .over{color:var(--no)}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--bg2)}
+.sortrow.ok{outline:2px solid var(--ok)} .sortrow.no{outline:2px solid var(--no)}
+.mpbar{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:.88rem}
+.mpbar .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.mpbar .tr i{display:block;height:100%;border-radius:7px}
+.optsvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.optsvg label{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:4px;justify-items:center;cursor:pointer;background:var(--panel2)}
+.optsvg label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.optsvg svg{width:100%;max-width:170px;height:auto}
+.enb{background:color-mix(in srgb,var(--accent) calc(var(--enx) * 60%),var(--panel2))}
+.tok{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 12px;font-family:var(--mono);font-weight:700;font-size:1.15rem;cursor:grab}
+.tok[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+svg.big .dz{cursor:pointer} svg.big .dz:focus{outline:none} svg.big .dz:focus circle{stroke:var(--accent);stroke-width:4}
+@keyframes shift{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@media print{.tools,.rail,.progress,.goals,#aSubmit,#retry,#printB{display:none!important}}
+.digits{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;margin:4px 0}
+.dg{min-width:44px;height:58px;border:2px solid var(--line);background:var(--panel2);border-radius:10px;font-family:var(--mono);font-size:1.9rem;font-weight:700;color:var(--ink);cursor:pointer;position:relative;line-height:1}
+.dg.sign{border:0;background:none;display:inline-grid;place-items:center;cursor:default}
+.dg[aria-pressed="true"]{border-color:var(--accent);background:var(--glow);box-shadow:0 0 0 3px var(--glow)}
+.dg.is-sig{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.dg.is-not{opacity:.45;border-style:dashed;background:transparent}
+.dg:disabled{cursor:default}
+.dg.m-first{outline:3px solid var(--ok);outline-offset:2px}
+.dg.m-kept{background:var(--glow)}
+.dg.m-last{background:var(--accent);color:var(--accent-ink);border:3px solid var(--ink)}
+.dg.m-next{border:3px dashed var(--pos);background:var(--warn-soft)}
+.dg.m-last::after{content:"last kept";position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;font-size:.6rem;font-family:var(--body);white-space:nowrap;color:var(--ink);opacity:.9}
+.dg.m-next::after{content:"decider";position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;font-size:.6rem;font-family:var(--body);white-space:nowrap;color:var(--ink)}
+.dtask{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;margin-top:8px}
+.dtask.done{border-color:var(--ok)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.bignum{font-family:var(--mono);font-size:2rem;font-weight:700;letter-spacing:.06em;margin-right:24px}
+.ambz{display:inline-block;border:2px dashed var(--muted);border-radius:6px;padding:0 3px;margin:0 1px;opacity:.75}
+.steplist{margin:14px 0 0;padding-left:22px;display:grid;gap:4px}
+.upbadge{display:inline-block;background:var(--ok);color:var(--particle-edge);font-weight:900;border-radius:6px;padding:0 6px}
+.okcard{border-color:var(--ok)!important}
+.cols{font-family:var(--mono);font-size:1.35rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-grid;gap:2px;justify-self:start}
+.crow{display:flex}.crow.res{border-top:2px solid var(--ink);margin-top:4px;padding-top:4px}
+.cop{width:1.4em;color:var(--muted)}
+.cc{width:.9em;text-align:center}.cc.dot{width:.5em}
+.cc.hit{background:var(--accent);color:var(--accent-ink);border-radius:4px}
+.cc.beyond{opacity:.35;text-decoration:line-through}
+.tbl4{border-collapse:collapse;font-size:.92rem;justify-self:start}.tbl4 th,.tbl4 td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}.tbl4 th.eq{font-family:var(--mono);font-size:1.05rem}.tbl4 select{min-width:64px}.tbl4 select.no{border-color:var(--no);outline:2px solid var(--no)}
+.prem{background:var(--bg2);border-radius:8px;padding:8px 10px;margin-top:8px;display:grid;gap:2px}
+.sortrow .chips button{font-size:.8rem}
+.calcpanel{position:fixed;right:16px;bottom:16px;width:320px;max-height:calc(100vh - 32px);overflow:auto;z-index:40;background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 18px 50px var(--shadow,rgba(0,0,0,.4));padding:12px;display:grid;gap:8px}
+.calcpanel>*{min-width:0}
+@media (max-width:560px){.calcpanel{left:8px;right:8px;width:auto;max-width:calc(100vw - 16px);bottom:8px;max-height:70vh}.calcout{font-size:1.35rem}.ck{height:40px}}
+.calcin{font-family:var(--mono);font-size:1.05rem;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.calcout{font-family:var(--mono);font-size:1.7rem;font-weight:700;text-align:right;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:2.2em;overflow-x:auto;white-space:nowrap}
+.calcout.err{color:var(--no);font-size:1rem}
+.calckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ck{height:44px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:1.05rem;cursor:pointer}
+.ck:hover{border-color:var(--accent)}.ck.op{color:var(--accent)}.ck.eq{grid-column:span 2;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.calchist{display:grid;gap:4px;max-height:150px;overflow:auto}
+.ch{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-family:var(--mono);font-size:.82rem;color:var(--ink);cursor:pointer}
+.ch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch b{white-space:nowrap}
+@media print{#printReport button.dg{display:inline-grid!important;place-items:center}#printReport .dg.is-sig{background:#ddd!important;color:#000!important}}
+.labpanel{background:radial-gradient(circle at 30% 20%,#141a33,#070a14 70%);color:#e2e8f0;border:1px solid #1e293b;border-radius:16px;padding:12px;margin:10px 0}
+.labpanel h3,.labpanel b{color:#f8fafc}.labpanel .small{color:#cbd5e1}.labpanel .muted{color:#94a3b8!important}
+.labpanel .btn.ghost{color:#e2e8f0;border-color:#475569;background:transparent}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px}
+.stages{display:flex;gap:4px;flex-wrap:wrap}.stg{display:flex;gap:6px;align-items:center;border:1px solid #334155;background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 12px 4px 4px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.stg span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1e293b;font-size:.75rem}.stg.on{border-color:#f0abfc;color:#fff;box-shadow:0 0 0 2px rgba(240,171,252,.25)}.stg.on span{background:#a21caf}.stg.done{border-color:#22c55e}.stg.done span{background:#15803d}
+.clockbox{display:grid;gap:3px;min-width:150px}.clk{font-family:var(--mono);font-weight:800;font-size:.9rem}.tbar{height:6px;border-radius:4px;background:#1e293b;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#f0abfc)}
+.keyp{border:2px dashed var(--accent)!important}
+.lab1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1fr);gap:12px;align-items:start}
+.lab2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.atomsvg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}.levsvg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+.orbit{stroke:#334155;stroke-width:1.6;cursor:pointer}.orbit:hover,.orbit:focus{stroke:#f0abfc;outline:none}.orbit.curo{stroke:#64748b}.orbit.tgt{stroke:#f0abfc;stroke-width:2.6;stroke-dasharray:5 4}
+.olbl{font-size:9px;fill:#94a3b8}.lev{cursor:pointer}.lev line{stroke:#64748b}.lev.curo line{stroke:#e2e8f0}.lev.tgt line{stroke:#f0abfc}.lev:hover line,.lev:focus line{stroke:#f0abfc}.lev:focus{outline:none}
+#a1-ph,#a2-ph{filter:drop-shadow(0 0 6px currentColor)}
+.state{font-size:1.15rem;font-weight:800;margin:0 0 4px}.state.gnd{color:#93c5fd}.state.exc{color:#fde047}
+.bigbtns{display:grid;gap:8px;margin:8px 0}.btn.big{font-size:1.05rem;padding:12px 14px}.btn.abs{background:#0e7490;border-color:#0e7490;color:#fff}.btn.emi{background:#a21caf;border-color:#a21caf;color:#fff}
+.proc p{margin:6px 0}.pabs{color:#67e8f9}.pemi{color:#f5d0fe}.pmiss{color:#fde68a}
+.tasks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px}.tasks li.okt{color:var(--ok)}
+.chips.big button{font-size:.95rem;padding:8px 12px}.chips button.got{border-color:var(--ok)}
+.labpanel .chips button{background:#0f172a;color:#e2e8f0;border-color:#475569}.labpanel .chips button[aria-pressed="true"],.labpanel .chips button.got{border-color:#22c55e}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;box-shadow:0 0 6px currentColor}
+.specsvg{width:100%;height:auto;display:block}.sline.grow{animation:growl .6s ease-out;transform-origin:center;transform-box:fill-box}@keyframes growl{from{transform:scaleY(0)}}
+.readout{display:block!important;border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-top:8px;background:#0b1020}.readout p{margin:3px 0}.rbig{font-size:1.1rem}
+.specrow{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px;margin:2px 0}.specrow b{font-size:.9rem}.specrow.mystery{margin-top:10px;padding-top:8px;border-top:1px dashed #475569}.specrow.mystery b{color:#fde047}
+.opt.right{outline:2px solid var(--ok);border-radius:8px}.opt.wrong span{text-decoration:line-through;text-decoration-color:var(--no)}
+.nextbar{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:14px}
+.donecard{border:2px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.donecard h3{font-size:1.4rem}
+@media (max-width:900px){.lab1{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.lab1 .ctrlcol{grid-column:1/-1}.lab2{grid-template-columns:1fr}}
+@media (max-width:520px){.lab1{grid-template-columns:1fr}.specrow{grid-template-columns:1fr}.stg{font-size:.78rem;padding-right:8px}}
+#printReport .labpanel{background:#fff!important;color:#111!important}#printReport .specsvg rect[fill="#05070d"]{fill:#111}
+.pgwrap{overflow-x:auto;max-width:100%;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
+.pgrid{display:grid;grid-template-columns:22px repeat(18,minmax(30px,1fr));grid-template-rows:auto repeat(7,auto) 12px auto auto;gap:2px;min-width:600px}
+.pgrid.full{min-width:980px}
+.pg-gh,.pg-ph{border:1px solid transparent;background:none;color:var(--muted);font-family:var(--mono);font-size:.72rem;font-weight:800;cursor:pointer;border-radius:6px;padding:2px 0;align-self:end}.pg-ph{align-self:center}
+.pg-gh:hover,.pg-ph:hover,.pg-gh.on,.pg-ph.on{color:var(--accent-ink);background:var(--accent)}
+.pg-gl,.pg-pl{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-align:center;align-self:end}.pg-pl{align-self:center}
+.pg-el{position:relative;display:grid;place-items:center;align-content:center;min-height:36px;padding:1px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--fc,transparent) 26%,var(--panel2));color:var(--ink);font:inherit;line-height:1.05;cursor:pointer;min-width:0;overflow:hidden}
+div.pg-el{cursor:default}
+.pg-el .z{font-size:.55rem;font-family:var(--mono);color:var(--muted)}.pg-el b{font-size:.9rem}.pg-el .nm{font-size:.5rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-el .ms{font-size:.52rem;font-family:var(--mono)}
+.pgrid.full .pg-el{min-height:58px}.pgrid.full .pg-el b{font-size:1rem}
+.pg-el.stl{border-left:3px solid var(--ink)}.pg-el.stb{border-bottom:3px solid var(--ink)}.pg-el.fl{border-left:3px solid var(--ink)}
+.pg-el.dim{opacity:.28}.pg-el.hl{outline:2px solid var(--accent);outline-offset:-1px;z-index:1}.pg-el.hl2{outline:2px dashed var(--accent)}
+.pg-el.sel{outline:3px solid var(--ink);outline-offset:-1px;z-index:2}.pg-el.found{box-shadow:inset 0 0 0 2px var(--ok)}
+.pg-el.blank{background:transparent;border-style:dashed}.pg-el.blank.armed{border-color:var(--accent)}.pg-el.blank.over{background:var(--glow)}
+.pg-fnote{font-size:.68rem;color:var(--muted);align-self:center;text-align:right;padding-right:4px}
+.pg-el:focus-visible{outline:3px solid var(--accent);z-index:3}
+.bigtile{display:grid;justify-items:center;align-content:center;gap:2px;width:120px;min-height:130px;border:2px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--fc,transparent) 22%,var(--panel));padding:8px;flex:0 0 auto}
+.bigtile .z{font-family:var(--mono);font-size:1.1rem}.bigtile b{font-family:var(--display);font-size:2.4rem;line-height:1}.bigtile .nm{font-size:.9rem}.bigtile .ms{font-family:var(--mono);font-size:1rem}
+.elinfo{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.bohrbox{max-width:260px;margin-top:6px}.bohr{width:100%;max-width:240px;height:auto;display:block}
+.pinfo{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2);margin-top:8px}.pinfo p{margin:4px 0}
+.ecard{display:grid;gap:1px;width:150px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:grab;position:relative;font-size:.8rem;color:var(--ink)}
+.ecard b{font-family:var(--display);font-size:1.5rem;line-height:1}.ecard .nm{font-weight:700}.ecard .ms{font-family:var(--mono);font-size:.78rem}.ecard .ds{font-size:.72rem;color:var(--muted)}.ecard .ic{position:absolute;right:6px;top:4px}
+.ecard.picked,.mtile.picked{outline:3px solid var(--accent);outline-offset:1px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin:6px 0}
+.bins5{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0}.bins5 .bin{min-height:140px;align-content:start;display:flex;flex-wrap:wrap;gap:6px}.bins5 .bin.armed{border-color:var(--accent)}
+.binname{width:100%;font:inherit;font-size:.85rem;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--ink)}
+.massline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px}.mchip{border:2px solid var(--fc);border-radius:8px;padding:2px 6px;font-family:var(--mono);font-size:.8rem}
+.sortlist{display:grid;gap:6px;margin:6px 0}.srow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.srow.okq{border-color:var(--ok)}.srow.noq{border-color:var(--no)}
+.timeline{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin-bottom:6px}.timeline button{flex:0 0 auto;display:grid;gap:1px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-width:130px}
+.timeline button[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.timeline button.done{border-color:var(--ok)}.timeline .yr{font-family:var(--mono);font-size:.75rem;color:var(--accent)}.timeline small{color:var(--ok)}
+.triad{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;display:grid;gap:6px}.tcards{display:flex;gap:8px;flex-wrap:wrap}.tcard{display:grid;justify-items:center;min-width:86px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.tcard b{font-size:1.4rem}.tcard.mid{border:2px solid var(--accent)}.tcard .ms{font-family:var(--mono)}
+.piano{display:flex;gap:2px;margin:6px 0}.piano span{width:34px;height:56px;border:1px solid var(--ink);border-radius:0 0 6px 6px;display:grid;align-items:end;justify-items:center;font-family:var(--mono);font-size:.8rem;padding-bottom:4px;background:var(--panel)}.piano span.hl{background:var(--accent);color:var(--accent-ink)}
+.octgrid{display:grid;gap:4px;max-width:560px;margin:8px 0}.octc{display:grid;justify-items:center;padding:4px;border-radius:8px;border:2px solid var(--fc);background:color-mix(in srgb,var(--fc) 18%,var(--panel))}.octc b{font-size:1.1rem}.octc span{font-family:var(--mono);font-size:.72rem}
+.octgrid.small7{max-width:420px}
+.mendwrap{overflow-x:auto;max-width:100%}.mend{border-collapse:collapse;margin:6px 0;font-size:.85rem}.mend th,.mend td{border:1px solid var(--line);padding:4px 6px;text-align:center;min-width:46px}.mend td span{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted)}.mend td b{font-size:1rem}
+.mgap{display:grid;justify-items:center;width:100%;border:2px dashed var(--accent);border-radius:8px;background:var(--glow);color:var(--ink);font:inherit;font-weight:900;font-size:1.1rem;cursor:pointer;padding:2px}.gap span{font-size:.7rem;font-family:var(--mono);font-weight:400}.mgap.seen{border-style:solid}.mgap.target{border-color:#ea580c;background:color-mix(in srgb,#ea580c 18%,transparent)}
+.mosg{width:100%;max-width:340px;height:auto}.mosrow,.ordrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mtile{display:grid;justify-items:center;min-width:64px;padding:6px;border:2px solid var(--fc,var(--line));border-radius:8px;background:color-mix(in srgb,var(--fc,transparent) 16%,var(--panel));color:var(--ink);font:inherit;cursor:pointer}.mtile b{font-size:1.3rem}.mtile .z,.mtile .ms{font-family:var(--mono);font-size:.75rem}.mtile small{font-size:.65rem;color:var(--muted)}
+.anat{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.anrow{display:flex;gap:8px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:8px}.anrow.okq{border-color:var(--ok)}.anrow.noq{border-color:var(--no)}.anrow .mono{min-width:64px;font-weight:800}
+.locq{font-size:1.05rem}.locq .big{font-size:1.6rem;color:var(--accent);font-family:var(--display)}
+.nbt{font-size:.78rem}.reveal{border:2px solid var(--accent)!important}.okcard{border-color:var(--ok)!important}
+.idbox{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.chips.nums button{min-width:36px;justify-content:center}
+.bohr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bohr3 figure{margin:0;display:grid;justify-items:center;text-align:center;font-size:.8rem}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.badge.cur{border-color:var(--accent);color:var(--accent)}
+.amsg{min-height:1.4em;font-weight:700}.atray .mtile{min-width:58px}.pg-el.placed{border-style:solid}
+.fq .badge{margin-left:4px}.nextbar{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:14px}
+.donecard{border:2px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.donecard h3{font-size:1.4rem}
+@media (max-width:620px){.bohr3{grid-template-columns:1fr}.ecard{width:calc(50% - 8px)}.bigtile{width:100px;min-height:112px}.bigtile b{font-size:2rem}}
+#printReport .pgwrap{overflow:visible}#printReport .pgrid{min-width:0}#printReport .pg-el,#printReport .pg-gh,#printReport .pg-ph{display:grid!important}
+.pinfo:has(.bohrbox){display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.pinfo .elinfo{flex:1 1 480px}.bohrbox{flex:0 0 230px;margin-top:0}
+.tline{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:relative}.tline button{flex:1 0 130px;display:grid;gap:1px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.tline button[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.tline button.done{border-color:var(--ok)}.tline .yr{font-family:var(--mono);font-size:.8rem;color:var(--accent);font-weight:800}.tline small{color:var(--muted)}
+.pts{margin:4px 0 10px;padding-left:20px}.pts li{margin:2px 0}
+.flip3{display:flex;flex-wrap:wrap;gap:10px}.fcard{display:grid;gap:4px;width:180px;min-height:120px;align-content:center;justify-items:center;text-align:center;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;transition:transform .35s}.fcard b{font-family:var(--display);font-size:2rem}.fcard em{font-style:normal;font-size:.82rem}.fcard.open{border-color:#f97316;animation:flipin .4s}@keyframes flipin{from{transform:rotateY(90deg)}}
+.octrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:520px;margin:8px 0}.oc{display:grid;justify-items:center;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);transition:background .4s,border-color .4s}.oc b{font-size:1.1rem}.oc span{font-family:var(--mono);font-size:.72rem}.oc small{font-size:.6rem;color:var(--muted)}
+.oc.p1{background:color-mix(in srgb,#f97316 30%,var(--panel2));border-color:#f97316}.oc.p2{background:color-mix(in srgb,#eab308 30%,var(--panel2));border-color:#eab308}.oc.p3{background:color-mix(in srgb,#a3e635 30%,var(--panel2));border-color:#65a30d}
+.mini3 .mend td{min-width:64px}.gapc{background:var(--glow)}
+.morph{position:relative;height:220px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:8px 0;overflow:hidden}
+.morph .mt{position:absolute;width:5.1%;min-width:26px;height:20%;display:grid;place-items:center;align-content:center;border:2px solid var(--fc);border-radius:6px;background:color-mix(in srgb,var(--fc) 22%,var(--panel));transition:left 1.1s ease-in-out,top 1.1s ease-in-out,opacity .8s;font-size:.7rem;line-height:1}
+.morph:not(.mod) .mt{width:10%}.morph .mt b{font-size:.95rem}.morph .mt span{font-family:var(--mono);font-size:.6rem}.morph .mt.nob{opacity:0}.morph.mod .mt.nob{opacity:1}
+.cmp th{text-align:left;white-space:nowrap}
+.mosrow{display:flex;align-items:center;gap:8px;margin:8px 0}.mosrow .arr{font-size:1.4rem;color:var(--muted)}.mtile.anim{animation:flipin .4s}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.cols2 .bin{min-height:180px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.cols2 .bin>b{flex-basis:100%;text-align:center}
+.ecard.okc{border:2px solid var(--ok)}.ecard.noc{border:2px solid var(--no)}
+.final{font-family:var(--display);font-size:1.25rem;font-weight:800;color:var(--accent);text-align:center;margin:12px 0}
+.chal .chips.nums button{min-width:34px;justify-content:center}
+@media (max-width:620px){.cols2{grid-template-columns:1fr}.octrow{gap:2px}.morph{height:200px}}
+.stg.on{border-color:#86efac;box-shadow:0 0 0 2px rgba(134,239,172,.25)}.stg.on span{background:#15803d}
+.stg.on{border-color:#7dd3fc;box-shadow:0 0 0 2px rgba(125,211,252,.25)}.stg.on span{background:#0369a1}
+.stp{display:grid;gap:4px}.stpv{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:1.02rem}
+.catrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.catbtn{position:relative;display:grid;gap:1px;min-width:118px;padding:8px 14px 8px 34px;border:2px solid var(--c);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;text-align:left;cursor:pointer;transition:background .2s,transform .15s}
+.catbtn small{font-weight:500;color:var(--muted);font-size:.74rem}.catbtn .stag{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:var(--c);color:#fff;font-style:normal;font-size:.62rem;font-weight:800}
+.catbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 26%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}.catbtn:hover{transform:translateY(-1px)}
+.catrow.lg .catbtn{min-width:140px;font-size:1.02rem}
+.cnt{border-left:5px solid var(--c);background:var(--panel2);padding:8px 12px;border-radius:0 8px 8px 0;margin:4px 0;animation:fadein .3s}@keyframes fadein{from{opacity:0;transform:translateY(-3px)}}
+.pg-el .stag{position:absolute;top:1px;right:2px;font-style:normal;font-size:.5rem;font-weight:800;line-height:1;opacity:.85}
+.pg-el.hl{animation:pop .35s}@keyframes pop{from{transform:scale(.85)}}
+.legend.sm{font-size:.78rem;margin:6px 0}.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}.stairsw{background:none!important;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);border-radius:0!important}
+.stairon .pg-el.stl{border-left:4px solid #facc15}.stairon .pg-el.stb{border-bottom:4px solid #facc15}.stairon .pg-el.stl,.stairon .pg-el.stb{animation:glowst 1.2s ease-in-out 2}@keyframes glowst{50%{box-shadow:0 0 10px #facc15}}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.cols3 .bin{min-height:150px;border-top:4px solid var(--c)}.cols3 .bin>b{flex-basis:100%;text-align:center;color:var(--ink)}
+.ecard .ck{position:absolute;top:2px;right:6px;color:var(--ok);font-weight:800}.ecard.pc{width:auto;min-width:120px;min-height:44px;align-content:center}.ecard.pc .pl{font-size:.9rem}
+.tabs3{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tabs3 button{flex:1 1 120px;padding:10px;border:2px solid var(--line);border-bottom:4px solid var(--c);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.tabs3 button[aria-selected="true"]{background:color-mix(in srgb,var(--c) 22%,var(--panel));border-color:var(--c)}.tabs3 button.done{box-shadow:inset 0 0 0 1px var(--ok)}
+.propcard{border-top:5px solid var(--c)}.pgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+.demo{width:100%;max-width:420px;height:auto;display:block;background:var(--panel2);border-radius:10px;margin-bottom:6px}
+.hammer.go{animation:hit .5s ease-in;transform-box:fill-box}@keyframes hit{0%{transform:translateY(-30px) rotate(-25deg)}70%{transform:translateY(40px)}100%{transform:none}}
+.sheet.go{animation:flat .6s ease-out;transform-box:fill-box;transform-origin:center bottom}@keyframes flat{from{transform:scale(.4,3.5)}}
+.wire.go{stroke-dasharray:320;animation:draw 1s ease-out}@keyframes draw{from{stroke-dashoffset:320}}
+.shard{transform-box:fill-box;transform-origin:center}.shard.go{animation:fly .6s ease-out}@keyframes fly{from{transform:none}}
+.o2{animation:drift 3s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(var(--mx),var(--my))}}
+.circ{width:100%;max-width:240px;height:auto;display:block}.circ.on .halo{animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{to{opacity:.12}}
+.pop{animation:fadein .4s}.circ3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.circ3 .circ{max-width:none}
+.tscroll{overflow-x:auto}.cmpt td,.cmpt th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.thb{font:inherit;font-weight:800;background:none;border:0;border-bottom:3px solid var(--c,transparent);color:var(--ink);cursor:pointer;padding:2px 4px;text-align:left}.thb.on{background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:6px 6px 0 0}
+.cmpt tr.on{background:var(--glow)}.cmpt td.colon{background:var(--glow);font-weight:700}
+.nextbar{justify-content:space-between}
+@media (max-width:620px){.cols3,.pgrid2{grid-template-columns:1fr}.catbtn{min-width:0;flex:1 1 44%}.circ3{grid-template-columns:1fr 1fr}.cols3 .bin{min-height:90px}}
+@media (prefers-reduced-motion:reduce){.o2,.circ.on .halo,.pg-el.hl,.stairon .pg-el{animation:none!important}}
+.ptw{min-width:0;max-width:100%}
+.demo text,.circ text{font-family:"Red Hat Text",system-ui,sans-serif!important;letter-spacing:0}
+.ecard .ck{all:unset;position:absolute;top:2px;right:6px;color:var(--ok);font-weight:800}
+.props{margin:8px 0 0;font-size:.95rem}
+.stg.on{border-color:#fdba74;box-shadow:0 0 0 2px rgba(253,186,116,.25)}.stg.on span{background:#c2410c}
+.bohr2{width:100%;max-width:220px;height:auto;display:block}.bohr2 text,.xfer text,.mol text,.lat text,.demo text{font-family:"Red Hat Text",system-ui,sans-serif!important}
+.bsmall{max-width:180px}.bsmall .bohr2{max-width:170px}
+.eout{opacity:0}.eout.go{animation:leave 1s ease-in forwards}@keyframes leave{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.ein.go{animation:enter .9s ease-out}@keyframes enter{from{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.fly.go{animation:fly1 .9s ease-in-out forwards}@keyframes fly1{0%{transform:none;opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),0);opacity:0}}
+.fampanel{border-top:5px solid var(--c);animation:fadein .3s}.factrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.fact{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,var(--panel2));font-size:.9rem}.fact b{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.uses span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:var(--panel)}.uses b{color:var(--ink);margin-right:4px}
+.demo-box{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2)}
+.warn{background:var(--warn-soft);border-left:4px solid #f59e0b;padding:6px 10px;border-radius:0 8px 8px 0;font-size:.88rem;font-weight:700;margin-bottom:6px}
+.eq{font-family:var(--mono);font-size:1.1rem;font-weight:800;margin:6px 0}
+.na-skate.run{animation:skate 2.4s ease-in-out infinite alternate}@keyframes skate{to{transform:translateX(90px)}}
+.bub.run{animation:rise 1.6s ease-out infinite}@keyframes rise{from{transform:none;opacity:1}to{transform:translateY(-34px);opacity:0}}
+.pinkw.go{animation:pinkin 1.5s ease-out}@keyframes pinkin{from{fill:#bae6fd}}
+.ionrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.ionrow>svg{flex:0 0 180px}.ionrow>div{flex:1 1 220px;min-width:0}.ionrow.lg>svg{flex-basis:220px}
+.cfg{font-family:var(--mono);font-size:1.05rem;margin:4px 0}.chg{font-size:.95rem}
+.ferow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}.feion{display:grid;justify-items:center;min-width:120px;padding:10px;border:2px solid #60a5fa;border-radius:12px;background:var(--panel)}.feion b{font-size:1.6rem}.feion span{font-family:var(--mono)}.feion span.small{font-family:inherit}
+.beakers{display:flex;flex-wrap:wrap;gap:8px}.bk{display:grid;justify-items:center;width:92px;text-align:center;font-size:.72rem}.bk svg{width:44px;height:54px}
+.halrow{display:flex;flex-wrap:wrap;gap:8px}.hal{display:grid;justify-items:center;gap:2px;width:104px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-align:center}.hal b{font-size:1.2rem}.hal small{color:var(--muted);font-size:.7rem}
+.sw2{width:44px;height:30px;border-radius:6px;border:1px solid var(--line)}.sw2.gas{background:radial-gradient(circle at 30% 40%,var(--c) 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,var(--c) 0 3px,transparent 4px),radial-gradient(circle at 50% 25%,var(--c) 0 3px,transparent 4px),color-mix(in srgb,var(--c) 18%,transparent)}.sw2.liq{background:linear-gradient(transparent 40%,var(--c) 40%)}.sw2.sol{background:var(--c);border-radius:4px 10px 6px 12px}
+.optb{display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.optb.right{border-color:var(--ok);background:var(--ok-soft,rgba(34,197,94,.12))}.optb.wrong{border-color:var(--no);background:var(--no-soft)}
+.tabs3 button small{font-weight:500;color:var(--muted);font-family:var(--mono)}
+.sizes{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.szc{display:grid;justify-items:center;gap:4px;flex:1 1 120px;font-size:.85rem;text-align:center}.szbox{height:110px;display:grid;place-items:center}
+.ball{display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:.85rem;transition:width .6s ease,height .6s ease;color:#fff}.ball.m{background:radial-gradient(circle at 35% 35%,#93c5fd,#1d4ed8)}.ball.nm{background:radial-gradient(circle at 35% 35%,#86efac,#15803d)}
+.rxgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rxcol{display:grid;gap:4px;margin:6px 0}.rxb{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.rxb i{display:block;height:12px;width:var(--w);background:var(--c);border-radius:6px;transition:width .5s}.rxb.on{outline:2px solid var(--c)}
+.xfer{width:100%;height:auto;display:block;background:var(--panel2);border-radius:10px}
+.xrev{margin-top:8px;padding:10px 12px;border-left:5px solid var(--ok);background:var(--panel2);border-radius:0 10px 10px 0}.fml{font-size:2rem;font-weight:900;margin:0}.fml span{font-size:1rem;font-weight:600;color:var(--muted);margin-left:8px}
+.ionpal .ecard.ion{width:auto;min-width:80px;text-align:center;justify-items:center}.ecard.ion b{font-size:1.3rem}.ecard.ion.cat{border:2px solid #3b82f6}.ecard.ion.an{border:2px solid #16a34a}
+.fzone{min-height:70px;align-items:center;padding:8px;border:2px dashed var(--accent);border-radius:12px;margin:6px 0}.zchip{font:inherit;font-weight:800;font-size:1.1rem;padding:6px 12px;border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;animation:pop .3s}.zchip.cat{border:2px solid #3b82f6}.zchip.an{border:2px solid #16a34a}
+.chgline{font-size:1.05rem}.okt{color:var(--ok)}.not{color:var(--no)}
+.rules td{padding:5px 10px;border-bottom:1px solid var(--line)}
+.allo2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.molb{display:grid;justify-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer}.molb span{font-size:.82rem;color:var(--muted)}.mol{width:100%;max-width:200px;height:auto}
+.spin{transform-box:fill-box;transform-origin:center}.spin.go{animation:spin3 1.2s ease-in-out}@keyframes spin3{to{transform:rotate(360deg)}}
+.latbox{display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);min-width:0}.lat{width:100%;height:auto}
+.hlb{stroke:#f59e0b;stroke-width:5;fill:#f59e0b}.hlb line{stroke:#f59e0b}.hlb.go{animation:glowst 1s ease-in-out 2}
+.slide{animation:slide 2.4s ease-in-out infinite alternate}@keyframes slide{to{transform:translateX(18px)}}
+@media (max-width:620px){.factrow,.rxgrid,.allo2{grid-template-columns:1fr}.ionrow>svg{flex-basis:150px}.fml{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){.na-skate.run,.bub.run,.slide{animation:none!important}}
+.fzone{display:flex!important;flex-wrap:wrap;gap:6px}.fzone>.zchip{width:auto!important;flex:0 0 auto!important}
+.lat text{font-size:10px}
+.fml{font-family:"Red Hat Text",system-ui,sans-serif}.bsmall{max-width:240px}
+.stg.on{border-color:#a5b4fc;box-shadow:0 0 0 2px rgba(165,180,252,.25)}.stg.on span{background:#4338ca}
+.msvg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}.msvg text{font-family:"Red Hat Text",system-ui,sans-serif!important}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.lg{font-size:1.1rem;margin:0}
+.beam{stroke-dasharray:7 7}.beam.run{animation:dash .6s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}
+.spot.run{animation:blink 1s ease-in-out infinite alternate}@keyframes blink{from{opacity:.45}}
+.pe{cursor:pointer;outline:none}.pe:hover,.pe:focus-visible,.pe.psel{stroke:#f59e0b!important;stroke-width:3!important}.pe:focus-visible circle,.pe:hover circle{stroke:#f59e0b;stroke-width:3}
+.mor .ps{transform-box:fill-box;transform-origin:center;transition:transform 1.3s ease-in-out}.mor.to .ps{transform:scale(.09)}
+.mor .me{transition:transform 1.3s ease-in-out}.mor.to .me{transform:translate(var(--tx),var(--ty))}
+.mor .plus{transition:opacity .5s}.mor.to .plus{opacity:0}.mor .lab2{opacity:0;transition:opacity .5s 1.1s}.mor.to .lab2{opacity:1}
+.orb.run{animation:orbit 5s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}
+.photon.go{animation:fadein .9s}
+.hn{stroke:#f59e0b!important;stroke-width:2.5!important}.hn.go{animation:pulseN .9s ease-in-out 3}@keyframes pulseN{50%{opacity:.35}}
+.cloudg.run{animation:shimmer 2.6s ease-in-out infinite alternate}@keyframes shimmer{from{opacity:.6}to{opacity:1}}
+.scard{display:inline-grid;place-items:center;padding:8px 12px;border:2px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;cursor:grab}.scard.picked{outline:3px solid var(--accent);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.slot{min-height:84px;display:grid;justify-items:center;align-content:center;gap:4px;padding:6px;border:2px dashed var(--line);border-radius:12px;background:var(--panel2);text-align:center;cursor:pointer}
+.slot .scard,.lslot .scard{cursor:pointer;padding:6px 10px}
+.slot.armed,.lslot.armed{border-color:var(--accent)}.slot.over,.lslot.over,.bz.over{box-shadow:0 0 0 3px var(--glow)}
+.slot.ok,.lslot.ok{border-style:solid;border-color:var(--ok)}.slot.no,.lslot.no{border-style:solid;border-color:var(--no)}
+.mtab{border-collapse:collapse;width:100%}.mtab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.mtab select{width:100%}
+.pcard{border-left:5px solid var(--c);background:var(--panel2);padding:10px 12px;border-radius:0 10px 10px 0;display:grid;gap:6px}.pcard h3{margin:0}
+.pfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid var(--particle-edge);margin-right:6px;vertical-align:-1px}
+.lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.lslot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;padding:6px 8px;border:2px dashed var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}
+.lslot .tag{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;flex:none}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.crow>b{min-width:110px}
+.bwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.bfield{position:relative;width:100%;max-width:340px;aspect-ratio:1/1;margin:0 auto}
+.bz{position:absolute;border-radius:50%;cursor:pointer}
+.bz.cloud{inset:0;border:2px dashed var(--line);background:radial-gradient(circle,color-mix(in srgb,var(--ele) 5%,transparent) 30%,color-mix(in srgb,var(--ele) 16%,transparent) 68%,transparent 71%)}
+.bz.nuc{left:32%;top:32%;width:36%;height:36%;border:2px dashed var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.bz.armed{border-style:solid;border-color:var(--accent)}
+.bzl{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.bfield svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbins{display:flex;gap:8px;flex-wrap:wrap}.pbin{display:grid;justify-items:center;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:grab;min-width:92px;font-size:.85rem}.pbin i{display:block;width:26px;height:26px;border-radius:50%;background:var(--c);border:1.5px solid var(--particle-edge)}.pbin.picked{outline:3px solid var(--accent);outline-offset:1px}
+.cnt{display:grid;grid-template-columns:1fr auto 2.5em auto;gap:6px;align-items:center}.cnt b{text-align:center;font-size:1.15rem}
+.cnt button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:800;font-size:1.1rem;cursor:pointer}
+.rdo{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px}.rdo div{padding:6px 8px;border-radius:10px;background:var(--panel2);display:grid}.rdo b{font-size:1.2rem}.rdo span{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.eqbox{display:grid;gap:6px}.eqbox p{margin:0;font-family:var(--mono);font-size:1rem;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--panel2);border-left:4px solid var(--accent)}
+input.no{border-color:var(--no);background:var(--no-soft)}
+.tblx{overflow-x:auto;max-width:100%}.ctab input{width:64px!important;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--panel);color:var(--ink);border:2px solid var(--accent);padding:10px 16px;border-radius:12px;font-weight:700;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lvl{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.fb ul{margin:4px 0 0;padding-left:20px}
+@media (max-width:700px){.mgrid,.bwrap{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.beam.run,.spot.run,.orb.run,.cloudg.run{animation:none!important}}
+.eq2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ptgrid8{display:grid;grid-template-columns:24px repeat(8,minmax(0,1fr));gap:3px;max-width:520px}.ptgrid8 .hd{font-size:.7rem;color:var(--muted);text-align:center;font-family:var(--mono);align-self:center}
+.ptc.el{min-height:40px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:6px;cursor:pointer;display:grid;place-items:center;line-height:1.05;padding:2px}.ptc.el b{font-size:.95rem}.ptc .v{font-size:.62rem;font-family:var(--mono)}
+.ptc.el.sel{outline:3px solid var(--ink);outline-offset:-1px}.ptc.el.okc{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel2))}.ptc.el.noc{border-color:var(--no)}
+.chips .ptc.el{min-width:46px}
+.ionbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:8px 0}.bigion{font-family:var(--mono);font-size:3rem;font-weight:900;min-width:120px;text-align:center}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:0;flex:1 1 240px}.info div{border-bottom:1px solid var(--line);padding:3px 0}.info dt{font-size:.75rem;color:var(--muted)}.info dd{margin:0;font-weight:700}
+.pr1{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.pr1 select.ok{border-color:var(--ok)}.pr1 select.no{border-color:var(--no);outline:2px solid var(--no)}
+.bigf{font-family:var(--mono);font-size:1.6rem;margin:0}
+.builder{display:grid;gap:10px;margin-top:8px}.banks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.banks .chips button{font-family:var(--mono);font-weight:700}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:10px}.work.over{border-color:var(--accent);background:var(--glow)}
+.wcol{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;align-items:center}.wcol .row{flex-basis:100%}
+.itile{display:inline-grid;place-items:center;min-width:54px;height:54px;padding:0 8px;border-radius:50%;font-family:var(--mono);font-weight:800;font-size:1rem;border:2px solid}.itile.poly{border-radius:12px}
+.itile.cat{background:color-mix(in srgb,#d97706 22%,var(--panel2));border-color:#d97706}.itile.ani{background:color-mix(in srgb,#7c3aed 20%,var(--panel2));border-color:#7c3aed}
+.charges{font-family:var(--mono);margin:0}.okt{color:var(--ok)}.not{color:var(--no)}
+.fin{font-family:var(--mono);font-size:1.05rem;max-width:200px}.fprev{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--accent);min-width:60px}.fprevbig{font-family:var(--mono);font-size:1.2rem;margin:0}
+.pq{display:grid;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.pq.okq{border-color:var(--ok)}.pq.noq{border-color:var(--no)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bin{min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}.bin>b{text-align:center;font-size:.85rem}.bin.over{border-color:var(--accent);background:var(--glow)}.tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sitem{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--panel2);display:grid;gap:4px;cursor:grab;min-width:150px}.sitem.okq{border-color:var(--ok)}.sitem.noq{border-color:var(--no)}.sbtns{display:flex;gap:4px;flex-wrap:wrap}
+.ptc.el.k-metal{background:color-mix(in srgb,#d97706 18%,var(--panel2))}.ptc.el.k-nonmetal{background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}.ptc.el.k-metalloid{background:repeating-linear-gradient(45deg,var(--panel2) 0 5px,var(--line) 5px 6px)}
+.sysvg{width:100%;max-width:330px;height:auto;display:block}.labrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.zoomwrap{flex:0 0 180px;display:grid;gap:4px}.zoom{width:100%;height:auto}
+.bins3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bins3 .bin{min-height:110px}.eqline{font-family:var(--mono);font-size:1.4rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.eqslot{min-width:56px;height:46px;border:2px dashed var(--line);border-radius:10px;background:var(--panel2);font-family:var(--mono);font-size:1.2rem;font-weight:800;color:var(--ink);cursor:pointer}.eqslot.fill{border-style:solid;border-color:var(--accent)}
+.formula{display:grid;justify-items:center;gap:4px;border:2px solid var(--accent);border-radius:14px;padding:10px;margin:6px 0}.formula b{font-family:var(--display);font-size:1.6rem;color:var(--accent)}.nextbar{margin-top:14px;display:flex;justify-content:flex-end}.donecard{border:2px solid var(--ok)!important;background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.donecard h3{font-size:1.4rem}#rail button.locked{opacity:.55}
+@media (max-width:620px){.bins3{grid-template-columns:1fr}}
+.gsv{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;background:var(--panel2);border-radius:10px}.gsv.sm{max-width:200px}.gfig{margin:0;display:grid;justify-items:center;gap:4px;text-align:center}
+.gauges{display:flex;flex-wrap:wrap;gap:8px}.gauge{border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:grid;min-width:110px;background:var(--panel2)}.gauge span{font-size:.72rem;color:var(--muted)}.gauge b{font-family:var(--mono);font-size:1.3rem;color:var(--accent)}.gauge small{font-size:.68rem;color:var(--muted)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:70px;border-bottom:1px solid var(--line);max-width:220px}.hist i{flex:1;background:var(--accent);border-radius:3px 3px 0 0}
+.dread{font-family:var(--mono);margin:4px 0}.dread b{color:var(--accent)}.pbanner{font-weight:900;color:var(--ok);min-height:1.3em}.dev.ok{color:var(--ok)}.dev.warn{color:#d97706}.dev.no{color:var(--no)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.bignum{font-family:var(--display);font-size:4.5rem;font-weight:900;text-align:center;color:var(--accent);line-height:1}.molfig{margin:0;display:grid;justify-items:center;gap:2px}.wrongx{text-decoration:line-through;text-decoration-color:var(--no)}.prefdet{margin:8px 0}.prefdet summary{cursor:pointer;font-weight:700}.tbl4.pref{max-width:240px}
+h3.subh{margin:18px 0 0}.wide>.stack,.wide>.note{align-self:start}
+@media (max-width:560px){.bins,.banks,.work{grid-template-columns:1fr}.bigion{font-size:2.3rem}.ptc.el b{font-size:.78rem}.ptc .v{font-size:.5rem}}
+.ptgrid8{width:100%}.ptgrid8 .ptc.el{min-width:0;overflow:hidden}.ptgrid8>*{min-width:0}
+#printReport{display:none}
+.prblocked{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--panel);border:2px solid #d97706;border-radius:12px;padding:12px 40px 12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:.92rem}.prblocked .btn{position:absolute;top:6px;right:6px}@media print{.prblocked{display:none!important}}
+.prpanel{margin-top:14px;border:1px solid var(--accent);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+@media print{
+ body.printing>*{display:none!important}
+ body.printing>#printReport{display:block!important}
+ body.printing{background:#fff!important;padding:0!important;font-size:10.5pt}
+ #printReport{color:#111}
+ #printReport button,#printReport input[type=range],#printReport [data-hint]{display:none!important}
+ #printReport button.term{display:inline!important;color:inherit;text-decoration:none;padding:0;border:0;background:none}
+ #printReport .chips button[aria-pressed="true"],#printReport .tchips button[aria-current="true"]{display:inline-flex!important;border:1px solid #333!important;box-shadow:none!important}
+ #printReport .pr-mod{break-before:page}
+ #printReport .card,#printReport .stage{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important}
+ #printReport .fq,#printReport fieldset,#printReport .ro,#printReport svg,#printReport .pr-fig,#printReport table,#printReport .note{break-inside:avoid}
+ #printReport .wide,#printReport .grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}
+ #printReport svg.big{max-height:300px}
+ #printReport textarea{border:1px solid #888;min-height:0;height:auto;white-space:pre-wrap}
+ #printReport .pr-cover h1{font-size:22pt;margin:4px 0 10px}
+ #printReport .pr-tag{font-family:var(--mono);font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:6px}
+ #printReport table.pr-info,#printReport table.pr-status{width:100%;border-collapse:collapse;margin:8px 0}
+ #printReport table.pr-info th,#printReport table.pr-info td,#printReport table.pr-status th,#printReport table.pr-status td{border:1px solid #999;padding:5px 8px;text-align:left}
+ #printReport table.pr-info td{min-width:140px}
+ #printReport .pr-rep{white-space:pre-wrap;font-family:var(--mono);font-size:9pt;border:1px solid #999;padding:8px;border-radius:6px}
+ #printReport .pr-sign{margin-top:24px}
+ #printReport .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #printReport .pr-fig{margin:0;border:1px solid #bbb;border-radius:6px;padding:6px;display:grid;gap:4px;justify-items:center}
+ #printReport .pr-fig svg{max-width:100%;max-height:150px}
+ @page{margin:12mm}
+}
+</style>
+
+
+<header class="top"><div class="wrap">
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Atomic structure · 10–15 minute activity</p><h1>Atomic Concepts Review Lesson</h1>
+    <p class="sub">Inside the atom: models, particles &amp; isotopes</p></div>
+  <div class="tools">
+    <select id="modeSel" hidden aria-hidden="true"><option value="45">45</option></select>
+    <label class="small muted" for="lvlSel">Level</label><select id="lvlSel"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
+    <button class="btn ghost sm" id="printBtn" aria-expanded="false">PRINT</button>
+    <button class="btn ghost sm" id="glossBtn" aria-expanded="false">Glossary</button>
+    <button class="btn ghost sm" id="readBtn" aria-pressed="false">Read aloud: off</button>
+    <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
+    <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Color theme: Auto (follows system setting). Activate to switch to Light.">Theme: Auto</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <details class="goals"><summary>Learning goals</summary><div class="g">
+    <p><b>Essential question:</b> How has scientific evidence changed our understanding of the structure of the atom?</p>
+    <p><b>Today I will</b> review the historical development of atomic models, subatomic particles, atomic number, and mass number.</p>
+    <p><b>So I can</b> explain how scientific evidence changed atomic theory and determine the number of protons, neutrons, and electrons in neutral atoms.</p>
+    <div><b>I am successful when I can:</b><ol><li>Identify the contributions of Dalton, Thomson, Rutherford, Bohr, and Chadwick.</li><li>Explain how experimental evidence changed our understanding of atomic structure.</li><li>Identify the charges and locations of protons, neutrons, and electrons.</li><li>Calculate atomic number, mass number, and subatomic particle quantities.</li><li>Construct and interpret simple atomic models.</li><li>Distinguish between isotopes of the same element.</li></ol></div>
+    <p class="small muted">Unit 2, Lessons 203–204 · NYS HS-PS1-1 · 10–15 minute review. Atomic numbers follow the 2025 NYS Reference Tables for Physical Science: Chemistry. Particle colors: red = proton, blue = neutron, gray = electron.</p></div></details>
+  <div class="prpanel" id="prPanel" hidden></div>
+  <div class="glosspanel" id="gloss" hidden></div>
+  <nav class="rail" id="rail" aria-label="Modules"></nav>
+  <div class="progress" id="progress"></div>
+  <div id="views"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function sshuf(n,seed){let s=[...String(seed)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=(s>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUPD={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},SUBD='₀₁₂₃₄₅₆₇₈₉';
+const sup=q=>q===0?'':(Math.abs(q)===1?'':SUPD[Math.abs(q)])+(q>0?'⁺':'⁻');
+const toSub=s=>String(s).replace(/\d/g,d=>SUBD[d]);
+const fromSub=s=>String(s).replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');
+const chg=q=>(q>0?'+':'−')+Math.abs(q);
+
+
+/* ---------- state ---------- */
+const KEY='atomic-concepts-review-v1';
+const DEF=()=>({v:1,view:'m1',mode:45,level:2,still:false,
+ m1:{sc:null,seen:{},dal:0,dq:null,dqo:null,field:0,eShow:0,fired:0,rq:null,rqo:null,morph:0,bn:1,bdrop:0,chn:0,cmp:0,ord:[null,null,null,null,null],pp:null,ordChk:0,ordOK:0,mt:{},mo:null,mchk:0,matchOK:0,hint:0},
+ m2:{sel:null,seen:{},lab:{},lp:null,labChk:0,labOK:0,chg:{},cp:[null,null,null],cpo:null,hint:0},
+ m3:{ch:0,p:0,n:0,e:0,done:{},hint:0},
+ m4:{pick:null,in:{},c1chk:0,c1:0,iso:null,isoo:null,isoA:0,id:{el:'',z:'',a:''},idChk:0,idOK:0,sel:null,hint:0},
+ m6:{a:{},r:{},w:{},sub:false,res:null,first:null},t:0,name:''});
+function load(){const d=DEF();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],s[k]):s[k]}}catch(e){}return d}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const still=()=>S.still||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const short=()=>S.mode===30;
+const mcOK=(q,st,k)=>st[k]!=null&&q.o[st[k]][1];
+
+/* ---------- exact decimal engine (BigInt; no binary floating point) ---------- */
+const SUPN={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+const normIn=t=>String(t==null?'':t).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>SUPN[c]).replace(/[\s,]+/g,'').replace(/[−–]/g,'-').replace(/[×xX*·]/g,'x');
+function parseNum(t){const s=normIn(t);if(!s)return null;const m=s.match(/^([+-]?)(\d*\.?\d*)(?:(?:x10\^?|[eE])([+-]?\d+))?$/);if(!m||!/\d/.test(m[2]))return null;return {neg:m[1]==='-',mant:m[2],exp:m[3]!=null?parseInt(m[3],10):0,sci:m[3]!=null}}
+function toDec(p){let [ip,fp='']=p.mant.split('.');ip=ip||'0';let digits=(ip+fp).replace(/^0+(?=\d)/,'');let s=fp.length-p.exp,n=BigInt(digits||'0');if(s<0){n*=10n**BigInt(-s);s=0}return {n:p.neg?-n:n,s}}
+const D=t=>{const p=parseNum(t);return p?toDec(p):null};
+const P10=k=>10n**BigInt(k);
+function align(a,b){const s=Math.max(a.s,b.s);return [a.n*P10(s-a.s),b.n*P10(s-b.s),s]}
+const dAdd=(a,b)=>{const [x,y,s]=align(a,b);return {n:x+y,s}},dSub=(a,b)=>{const [x,y,s]=align(a,b);return {n:x-y,s}},dMul=(a,b)=>({n:a.n*b.n,s:a.s+b.s});
+const dDiv=(a,b)=>({n:(a.n*P10(b.s+40))/(b.n*P10(a.s)),s:40});
+const dEq=(a,b)=>{const [x,y]=align(a,b);return x===y};
+const dAbs=a=>({n:a.n<0n?-a.n:a.n,s:a.s});
+function dRound(a,place){if(place>=a.s)return {n:a.n*P10(place-a.s),s:place};const f=P10(a.s-place);let q=a.n/f;const r=a.n%f,ar=r<0n?-r:r;if(ar*2n>=f)q+=a.n<0n?-1n:1n;return place>=0?{n:q,s:place}:{n:q*P10(-place),s:0}}
+function msd(a){const d=(a.n<0n?-a.n:a.n).toString();return d.length-1-a.s}
+function roundSig(a,k){if(a.n===0n)return {dec:{n:0n,s:Math.max(0,k-1)},place:Math.max(0,k-1)};let place=k-1-msd(a),r=dRound(a,place);if(r.n!==0n&&msd(r)>msd(a)){place-=1;r=dRound(r,place)}return {dec:r,place}}
+function dStr(a){const neg=a.n<0n;let d=(neg?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s)}return (neg?'-':'')+d}
+const SUPS={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const supStr=n=>String(n).split('').map(c=>SUPS[c]).join('');
+function sciStr(a,k){const r=roundSig(a,k).dec,neg=r.n<0n,e=r.n===0n?0:msd(r);let d=(neg?-r.n:r.n).toString().replace(/0+$/,'')||'0';d=d.padEnd(k,'0').slice(0,k);return (neg?'−':'')+d[0]+(k>1?'.'+d.slice(1):'')+' × 10'+supStr(e)}
+/* best display of a value rounded to k sig figs (scientific notation when trailing zeros would be ambiguous) */
+function fmtSig(a,k){const {dec,place}=roundSig(a,k);if(place>0)return dStr(dec).replace('-','−');const s=dStr(dec);if(place===0&&!/0$/.test(s.replace('-','')))return s.replace('-','−');return sciStr(a,k)}
+const fmtPlace=(a,place)=>dStr(dRound(a,place)).replace('-','−');
+/* significant figures of a typed number */
+function sigOf(t){const p=parseNum(t);if(!p)return null;const m=p.mant,hasDot=m.includes('.'),ds=m.replace('.',''),first=ds.search(/[1-9]/),fp=(m.split('.')[1]||'');
+ const dp=fp.length-p.exp;if(first<0){const c=Math.max(1,fp.length);return {min:c,max:c,amb:false,dp,sci:p.sci,p}}
+ let last=ds.length-1;if(!hasDot)while(last>first&&ds[last]==='0')last--;const min=last-first+1,max=hasDot?min:ds.length-first;return {min,max,amb:max>min,dp,sci:p.sci,p}}
+const PLACE={'-2':'hundreds place','-1':'tens place','0':'ones place','1':'tenths place','2':'hundredths place','3':'thousandths place','4':'ten-thousandths place'};
+const placeName=p=>PLACE[p]||(p+' decimal places');
+const sfWord=n=>n+' significant figure'+(n===1?'':'s');
+/* grade a typed answer. spec: {sig:k} | {dp:place} ; exact = unrounded true value (Dec) */
+function grade(input,exact,spec,opt={}){const si=sigOf(input);if(!si)return {ok:false,kind:'format',msg:'Enter a number such as 4.57, 0.0068, or 3.5 × 10³ (you can type 3.5x10^3).'};
+ const v=toDec(si.p),target=spec.sig!=null?roundSig(exact,spec.sig).dec:dRound(exact,spec.dp),best=spec.sig!=null?fmtSig(exact,spec.sig):fmtPlace(exact,spec.dp);
+ const valOK=dEq(v,target),precOK=spec.sig!=null?(si.min<=spec.sig&&spec.sig<=si.max):(si.dp===spec.dp);
+ if(opt.needSci===true&&!si.sci)return {ok:false,kind:'form',msg:'Write this answer in scientific notation (for example 4.5 × 10³).'};
+ if(opt.needSci===false&&si.sci)return {ok:false,kind:'form',msg:'Write this answer in standard (ordinary) form, not scientific notation.'};
+ if(valOK&&precOK){if(si.amb&&spec.sig!=null&&(S.level===4||opt.strictAmb))return {ok:false,kind:'precision',msg:`${input} is ambiguous: its trailing zeros may or may not be significant. Write ${best} to show exactly ${sfWord(spec.sig)}.`};
+  return {ok:true,amb:si.amb&&spec.sig!=null,best,msg:si.amb&&spec.sig!=null?`Correct value. Tip: ${best} shows the precision without ambiguous zeros.`:''}}
+ const desc=si.amb?`${si.min}–${si.max} significant figures (ambiguous)`:sfWord(si.min);
+ const precMsg=spec.sig!=null?`Right digits, wrong precision: your answer has ${desc}, but it needs ${sfWord(spec.sig)}.${opt.why?' '+opt.why:''}`:`Right digits, wrong precision: your answer goes to the ${placeName(si.dp)}, but it must be rounded to the ${placeName(spec.dp)}.${opt.why?' '+opt.why:''}`;
+ if(valOK)return {ok:false,kind:'precision',msg:precMsg+(spec.sig!=null&&si.max<spec.sig?' Don’t drop zeros that show precision.':'')};
+ const extra=spec.sig!=null?si.min-spec.sig:si.dp-spec.dp;
+ if(dEq(v,exact)||(extra>=3&&si.dp>=0&&dEq(v,dRound(exact,si.dp))))return {ok:false,kind:'unrounded',msg:'That is the full calculator display. Round it to show only the precision the measurements justify.'};
+ const own=spec.sig!=null?(si.min===si.max?roundSig(exact,si.min).dec:null):(si.dp>=0?dRound(exact,si.dp):null);
+ if(own&&dEq(v,own))return {ok:false,kind:'precision',msg:precMsg};
+ return {ok:false,kind:'value',msg:opt.valueMsg||'The number itself is off. Recheck the arithmetic or the rounding (a discarded 5–9 rounds the last kept digit up).'}}
+/* per-character classification for the digit highlighter */
+function charKinds(str){const ch=[...str],dig=ch.map((c,i)=>/\d/.test(c)?i:-1).filter(i=>i>=0),hasDot=str.includes('.'),first=dig.find(i=>ch[i]!=='0');
+ let last=hasDot?dig[dig.length-1]:[...dig].reverse().find(i=>ch[i]!=='0');
+ return ch.map((c,i)=>{let k;if(c==='.')k='dot';else if(c==='-'||c==='−')k='sign';else if(first==null||i<first)k='lead';else if(i>last)k='amb';else if(c!=='0')k='nz';else k=dig.some(j=>j>i&&ch[j]!=='0')?'captive':'trail';return {c,k,sig:k==='nz'||k==='captive'||k==='trail'}})}
+const WHY={lead:'Leading zeros (before the first nonzero digit) are placeholders that locate the decimal point. They are not significant.',captive:'Zeros between nonzero digits (captive zeros) are always significant.',trail:'A trailing zero after a decimal point was recorded on purpose, so it is significant.',amb:'Trailing zeros in a whole number with no decimal point are ambiguous: they may or may not have been measured.',dot:'The decimal point is not a digit. Only digits can be significant.',nz:'All nonzero digits are significant.'};
+/* ---------- glossary (atomic structure) ---------- */
+const GL=[['atom','The smallest particle of an element that keeps the properties of that element.','a carbon atom'],
+ ['proton','A positively charged (+1) particle in the nucleus with a mass of about 1 u. The number of protons identifies the element.','p⁺'],
+ ['neutron','A particle with no charge (0) in the nucleus with a mass of about 1 u.','n⁰'],
+ ['electron','A negatively charged (−1) particle in the electron cloud with a mass of about 1/1836 of a proton.','e⁻'],
+ ['nucleus','The tiny, dense, positively charged center of an atom that contains the protons and neutrons.','discovered by Rutherford (1911)'],
+ ['electron cloud','The region around the nucleus where electrons are likely to be found.','the modern quantum model'],
+ ['atomic number','The number of protons in the nucleus of an atom. It identifies the element.','carbon: 6'],
+ ['mass number','The total number of protons and neutrons in the nucleus of one atom. It is always a whole number.','carbon-14: 14'],
+ ['isotope','Atoms of the same element (same number of protons) with different numbers of neutrons, and so different mass numbers.','carbon-12 and carbon-14'],
+ ['neutral atom','An atom with equal numbers of protons and electrons, so its net charge is 0.','8 p⁺ and 8 e⁻'],
+ ['average atomic mass','The weighted average mass of an element’s naturally occurring isotopes, shown as a decimal on the periodic table.','Cl: 35.45 u'],
+ ['cathode ray','A beam of electrons in a vacuum tube. Thomson showed it bends toward a positive plate.','cathode ray tube'],
+ ['alpha particle','A positively charged particle (2 protons + 2 neutrons) used in Rutherford’s gold-foil experiment.','α'],
+ ['energy level','One of the specific, allowed energies an electron can have in the Bohr model.','n = 1, 2, 3 …'],
+ ['atomic model','A scientific representation of the atom that changes as new evidence is found.','Dalton, Thomson, Rutherford, Bohr, quantum']];
+const GDEF=Object.fromEntries(GL.map(g=>[g[0],g[1]]));
+const T=(w,l)=>`<button class="term" data-term="${w}">${l||w}</button>`;
+let glossSel=0;
+function renderGloss(){const g=GL[glossSel];$('#gloss').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Glossary</h3><button class="btn ghost sm" id="glossClose">Close</button></div><div class="glossterms">${GL.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===glossSel}">${x[0]}</button>`).join('')}</div><div class="glossdef" aria-live="polite"><div style="flex:1 1 260px"><b style="text-transform:capitalize">${g[0]}</b><p>${g[1]}</p></div><div class="eq">${g[2]}</div></div>`;
+ $$('#gloss [data-g]').forEach(b=>b.onclick=()=>{glossSel=+b.dataset.g;renderGloss()});$('#glossClose').onclick=()=>toggleGloss(false)}
+function toggleGloss(on){$('#gloss').hidden=!on;$('#glossBtn').setAttribute('aria-expanded',String(on));if(on)renderGloss()}
+/* ---------- shared UI helpers ---------- */
+function hint(id,text){if(S.level===4)return '';if(S.level===1)return `<p class="hint"><b>Hint:</b> ${text}</p>`;
+ return `<div><button class="btn ghost sm" data-hint="${id}" aria-expanded="false">Show hint</button><p class="hint" id="h-${id}" hidden><b>Hint:</b> ${text}</p></div>`}
+const starter=t=>S.level<=2?`<p class="starter">Sentence starter: ${t}</p>`:'';
+function mcHTML(key,q,st,opts={}){const a=st[key];const ok=a!=null&&q.o[a][1];
+ return `<fieldset class="mc" data-mc="${key}"><legend>${q.q}</legend>${sshuf(q.o.length,key).map(i=>`<label class="opt"><input type="radio" name="mc-${key}" value="${i}" ${a===i?'checked':''}><span>${q.o[i][0]}</span></label>`).join('')}
+ <p class="fb ${a==null?'':ok?'ok':'no'}" aria-live="polite">${a==null?'':(ok?'Correct. ':'Not quite. ')+(q.o[a][2]||'')}</p></fieldset>`}
+function wireMC(root,st,qs,after){$$('[data-mc]',root).forEach(fs=>{const key=fs.dataset.mc;$$('input',fs).forEach(r=>r.onchange=()=>{st[key]=+r.value;save();after?after():null})})}
+
+/* ---------- Bohr + Lewis drawings ---------- */
+function bohr(Z,ne,opts={}){const e=Object.values(EL).find(x=>x.Z===Z),N=e.A-Z,q=Z-ne,sh=shells(ne),R=[44,66,88,110];let s=`<svg class="atom" viewBox="0 0 260 260" role="img" aria-label="${e.name} ${q?'ion':'atom'}: ${Z} protons, ${N} neutrons, ${ne} electrons in shells ${cfg(ne)}">`;
+ const used=Math.max(sh.length,shells(Z).length);
+ for(let i=0;i<used;i++)s+=`<circle cx="130" cy="130" r="${R[i]}" fill="none" stroke="var(--line)" stroke-width="1.5" ${i>=sh.length?'stroke-dasharray="4 4"':''}/>`;
+ if(q)s+=`<circle cx="130" cy="130" r="${R[Math.max(0,sh.length-1)]+10}" fill="none" stroke="${q>0?'var(--cat)':'var(--an)'}" stroke-width="3" stroke-dasharray="7 5"/>`;
+ s+=`<circle cx="130" cy="130" r="28" fill="var(--panel2)" stroke="var(--muted)"/><text x="130" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pro)">${Z} p⁺</text><text x="130" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="var(--neu)">${N} n⁰</text>`;
+ sh.forEach((c,i)=>{for(let k=0;k<c;k++){const a=(-90+k*360/c+i*14)*Math.PI/180;s+=`<circle cx="${f1(130+R[i]*Math.cos(a))}" cy="${f1(130+R[i]*Math.sin(a))}" r="5.5" fill="var(--ele)" stroke="var(--particle-edge)"/>`}});
+ s+=`<text x="252" y="26" text-anchor="end" font-size="22" font-weight="700" fill="${q>0?'var(--cat)':q<0?'var(--an)':'var(--ink)'}">${e.sym}${sup(q)}</text>`;
+ return s+'</svg>'}
+function lewis(sym,dots,q){let s=`<svg class="lewis" viewBox="0 0 150 90" role="img" aria-label="Lewis diagram of ${sym}${q?sup(q):''} with ${q>0?0:dots} dots">`;
+ const cx=75,cy=47,D=[[0,-24],[24,0],[0,24],[-24,0]];
+ if(q>0){s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text><text x="${cx+22}" y="${cy-8}" font-size="16" font-weight="700" fill="var(--cat)">${sup(q)}</text>`;return s+'</svg>'}
+ const n=q<0?8:dots;for(let side=0;side<4;side++){const cnt=(n>side?1:0)+(n>side+4?1:0),[dx,dy]=D[side];
+  for(let j=0;j<cnt;j++){const o=cnt===2?(j?6:-6):0,x=cx+dx+(side%2===0?o:0),y=cy+dy+(side%2===1?o:0)-1;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="var(--ele)"/>`}}
+ s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text>`;
+ if(q<0)s+=`<text x="${cx-40}" y="${cy+12}" font-size="40" fill="var(--muted)">[</text><text x="${cx+30}" y="${cy+12}" font-size="40" fill="var(--muted)">]</text><text x="${cx+44}" y="${cy-14}" font-size="16" font-weight="700" fill="var(--an)">${sup(q)}</text>`;
+ return s+'</svg>'}
+
+/* ==== MODULES ==== */
+/* ---------- 2025 NYS Reference Table data (page 1; source CRC Handbook 104th ed.) ---------- */
+const PTRAW='H,Hydrogen,1.01|He,Helium,4.00|Li,Lithium,6.94|Be,Beryllium,9.01|B,Boron,10.81|C,Carbon,12.01|N,Nitrogen,14.01|O,Oxygen,16.00|F,Fluorine,19.00|Ne,Neon,20.18|Na,Sodium,22.99|Mg,Magnesium,24.31|Al,Aluminum,26.98|Si,Silicon,28.09|P,Phosphorus,30.97|S,Sulfur,32.06|Cl,Chlorine,35.45|Ar,Argon,39.95|K,Potassium,39.10|Ca,Calcium,40.08|Sc,Scandium,44.96|Ti,Titanium,47.87|V,Vanadium,50.94|Cr,Chromium,52.00|Mn,Manganese,54.94|Fe,Iron,55.85|Co,Cobalt,58.93|Ni,Nickel,58.69|Cu,Copper,63.55|Zn,Zinc,65.38|Ga,Gallium,69.72|Ge,Germanium,72.63|As,Arsenic,74.92|Se,Selenium,78.97|Br,Bromine,79.90|Kr,Krypton,83.80|Rb,Rubidium,85.47|Sr,Strontium,87.62|Y,Yttrium,88.91|Zr,Zirconium,91.22|Nb,Niobium,92.91|Mo,Molybdenum,95.95|Tc,Technetium,|Ru,Ruthenium,101.07|Rh,Rhodium,102.91|Pd,Palladium,106.42|Ag,Silver,107.87|Cd,Cadmium,112.41|In,Indium,114.82|Sn,Tin,118.71|Sb,Antimony,121.76|Te,Tellurium,127.60|I,Iodine,126.90|Xe,Xenon,131.29|Cs,Cesium,132.91|Ba,Barium,137.33|La,Lanthanum,138.91|Ce,Cerium,140.12|Pr,Praseodymium,140.91|Nd,Neodymium,144.24|Pm,Promethium,|Sm,Samarium,150.36|Eu,Europium,151.96|Gd,Gadolinium,157.25|Tb,Terbium,158.93|Dy,Dysprosium,162.50|Ho,Holmium,164.93|Er,Erbium,167.26|Tm,Thulium,168.93|Yb,Ytterbium,173.04|Lu,Lutetium,174.97|Hf,Hafnium,178.49|Ta,Tantalum,180.95|W,Tungsten,183.84|Re,Rhenium,186.21|Os,Osmium,190.23|Ir,Iridium,192.22|Pt,Platinum,195.08|Au,Gold,196.97|Hg,Mercury,200.59|Tl,Thallium,204.38|Pb,Lead,207.2|Bi,Bismuth,208.98|Po,Polonium,|At,Astatine,|Rn,Radon,|Fr,Francium,|Ra,Radium,|Ac,Actinium,|Th,Thorium,232.04|Pa,Protactinium,231.04|U,Uranium,238.03|Np,Neptunium,|Pu,Plutonium,|Am,Americium,|Cm,Curium,|Bk,Berkelium,|Cf,Californium,|Es,Einsteinium,|Fm,Fermium,|Md,Mendelevium,|No,Nobelium,|Lr,Lawrencium,|Rf,Rutherfordium,|Db,Dubnium,|Sg,Seaborgium,|Bh,Bohrium,|Hs,Hassium,|Mt,Meitnerium,|Ds,Darmstadtium,|Rg,Roentgenium,|Cn,Copernicium,|Nh,Nihonium,|Fl,Flerovium,|Mc,Moscovium,|Lv,Livermorium,|Ts,Tennessine,|Og,Oganesson,';
+const PT=[null].concat(PTRAW.split('|').map((r,i)=>{const [sym,name,mass]=r.split(',');return {z:i+1,sym,name,mass}}));
+const ZOF=Object.fromEntries(PT.slice(1).map(e=>[e.sym,e.z]));
+function posOf(z){/* [row, col] in the 2025 layout; rows 1–7 main table, 9–10 f-block rows (columns 5–18) */
+ if(z===1)return [1,1];if(z===2)return [1,18];
+ const P=[[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]];
+ for(const [a,b,p] of P)if(z>=a&&z<=b){if(p<=3){const o=z-a;return [p,o<2?o+1:o+11]}
+  if(p<=5)return [p,z-a+1];const lo=p===6?57:89;if(z<lo)return [p,z-a+1];if(z===lo)return [p,3];if(z<=lo+14)return [p===6?9:10,z-lo+4];return [p,z-lo-11]}}
+const perOf=z=>{const r=posOf(z)[0];return r===9?6:r===10?7:r};
+const grpOf=z=>{const [r,c]=posOf(z);return r>=9?null:c};
+const METALLOID=new Set([5,14,32,33,51,52]);
+const NONMET=new Set([1,2,6,7,8,9,10,15,16,17,18,34,35,36,53,54,85,86]);
+function clsOf(z){if(z>=104)return 'synthetic';if(METALLOID.has(z))return 'metalloid';return NONMET.has(z)?'nonmetal':'metal'}
+function famOf(z){const g=grpOf(z),r=posOf(z)[0];if(z===1)return 'hydrogen';if(r===9||z===57)return 'lanthanoid';if(r===10||z===89)return 'actinoid';
+ if(g===1)return 'alkali';if(g===2)return 'alkaline';if(g>=3&&g<=12)return 'transition';if(g===17)return 'halogen';if(g===18)return 'noble';
+ if(METALLOID.has(z))return 'metalloid';return clsOf(z)==='nonmetal'?'othernon':'othermetal'}
+const FAMN={alkali:'Alkali metal',alkaline:'Alkaline earth metal',transition:'Transition metal',halogen:'Halogen',noble:'Noble gas',lanthanoid:'Lanthanoid',actinoid:'Actinoid',hydrogen:'Hydrogen (a nonmetal; not an alkali metal)',metalloid:'Metalloid',othernon:'Nonmetal',othermetal:'Metal (main group)'};
+function shellsOf(z){/* ground-state shell arrangement for main-group elements Z ≤ 88 (instructional) */
+ const g=grpOf(z),p=perOf(z);if(z>88||g==null||(g>=3&&g<=12))return null;if(z<=2)return [z];const v=g<=2?g:g-10;
+ const core={2:[2],3:[2,8],4:g<=2?[2,8,8]:[2,8,18],5:g<=2?[2,8,18,8]:[2,8,18,18],6:g<=2?[2,8,18,18,8]:[2,8,18,32,18],7:[2,8,18,32,18,8]}[p];return core.concat(v)}
+const valOf=z=>{const s=shellsOf(z);return s?s[s.length-1]:null};
+const massTxt=z=>PT[z].mass?PT[z].mass:'—';
+const FAMC={alkali:'#f97316',alkaline:'#eab308',transition:'#60a5fa',halogen:'#22c55e',noble:'#c084fc',lanthanoid:'#f472b6',actinoid:'#fb7185',hydrogen:'#94a3b8',metalloid:'#2dd4bf',othernon:'#a3e635',othermetal:'#94a3b8'};
+const CLSC={metal:'#60a5fa',nonmetal:'#a3e635',metalloid:'#2dd4bf',synthetic:'#64748b'};
+/* staircase (2025 table): left of B, under B, Al|Si, under Si, Ge|As, under As, Sb|Te, under Te, Po|At */
+const STAIR_L=new Set([5,14,33,52,85]),STAIR_B=new Set([5,14,33,52]);
+/* periodic table grid. o: {hl:z=>class|'', sel:z, tile:'full'|'sym', heads:true, click:true, color:z=>css, blank:z=>bool, cellHTML:z=>html, stair:true, id} */
+function ptGrid(o={}){const cells=[];const tile=o.tile||'sym';
+ cells.push(`<div class="pg-c pg-corner" style="grid-row:1;grid-column:1"></div>`);
+ for(let g=1;g<=18;g++){const r=g===1||g===18?1:(g===2||g>=13?2:4);cells.push(o.heads?`<button type="button" class="pg-gh ${o.gsel===g?'on':''}" data-gh="${g}" style="grid-row:${r};grid-column:${g+1}" aria-label="Group ${g}">${g}</button>`:`<span class="pg-gl" style="grid-row:${r};grid-column:${g+1}">${g}</span>`)}
+ for(let p=1;p<=7;p++)cells.push(o.heads?`<button type="button" class="pg-ph ${o.psel===p?'on':''}" data-ph="${p}" style="grid-row:${p+1};grid-column:1" aria-label="Period ${p}">${p}</button>`:`<span class="pg-pl" style="grid-row:${p+1};grid-column:1">${p}</span>`);
+ for(let z=1;z<=118;z++){const [r,c]=posOf(z),e=PT[z],row=r<=7?r+1:r+1,hc=o.hl?o.hl(z):'',bl=o.blank&&o.blank(z),col=o.color?o.color(z):'';
+  const cls=['pg-el',hc,o.sel===z?'sel':'',o.stair&&STAIR_L.has(z)?'stl':'',o.stair&&STAIR_B.has(z)?'stb':'',(z===72||z===104)?'fl':'',bl?'blank':''].join(' ');
+  const inner=o.cellHTML?o.cellHTML(z):bl?'':tile==='full'?`<span class="z">${z}</span><b>${e.sym}</b><span class="nm">${e.name}</span><span class="ms">${e.mass||''}</span>`:`<span class="z">${z}</span><b>${e.sym}</b>`;
+  cells.push(`<${o.click===false?'div':'button type="button"'} class="${cls}" data-z="${z}" style="grid-row:${row};grid-column:${c+1};${col?`--fc:${col}`:''}" aria-label="${bl?'Empty: group '+(grpOf(z)||'f-block')+', period '+perOf(z):e.name+', atomic number '+z}">${inner}</${o.click===false?'div':'button'}>`)}
+ cells.push(`<span class="pg-fnote" style="grid-row:10;grid-column:1 / span 4">f-block</span>`);
+ return `<div class="pgwrap"><div class="pgrid ${tile==='full'?'full':''}" ${o.id?`id="${o.id}"`:''} role="group" aria-label="Periodic table (2025 NYS Reference Table layout)">${cells.join('')}</div></div>`}
+function tileBig(z,o={}){const e=PT[z];return `<div class="bigtile" style="${o.color?`--fc:${o.color}`:''}"><span class="z">${z}</span><b>${e.sym}</b><span class="nm">${e.name}</span><span class="ms">${e.mass||'&nbsp;'}</span></div>`}
+function bohrPT(z){const sh=shellsOf(z);if(!sh)return '<p class="small muted">Shell diagrams in this lesson are shown for main-group elements only.</p>';const R=[30,48,64,78,90,100,108],N=z<=20?Math.round(+PT[z].mass)-z:null;
+ let s=`<svg class="bohr" viewBox="0 0 240 240" role="img" aria-label="Simplified Bohr model of ${PT[z].name}: ${z} protons${N!=null?', '+N+' neutrons':''}, electrons ${sh.join('-')}">`;
+ sh.forEach((n,i)=>{const r=R[i]+(sh.length>4?0:6);s+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="var(--line)" stroke-width="1.3"/>`;for(let k=0;k<n;k++){const a=(-90+k*360/n+i*11)*Math.PI/180;s+=`<circle cx="${f1(120+r*Math.cos(a))}" cy="${f1(120+r*Math.sin(a))}" r="${sh.length>4?3:4.2}" fill="#6b7280" stroke="var(--particle-edge,#111)" stroke-width=".6"/>`}});
+ s+=`<circle cx="120" cy="120" r="21" fill="var(--panel2)" stroke="var(--muted)"/><text x="120" y="${N!=null?117:124}" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">${z} p⁺</text>${N!=null?`<text x="120" y="131" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">${N} n⁰</text>`:''}`;
+ return s+`</svg><p class="small muted" style="margin:0">Instructional model, not to scale. Red = protons, blue = neutrons${N!=null?' (most common isotope)':''}, grey = electrons.</p>`}
+function elInfo(z){const e=PT[z],g=grpOf(z),sh=shellsOf(z);return `<div class="elinfo">${tileBig(z,{color:FAMC[famOf(z)]})}<dl class="info"><div><dt>Atomic number</dt><dd>${z}</dd></div><div><dt>Element</dt><dd>${e.name} (${e.sym})</dd></div><div><dt>Average atomic mass</dt><dd>${e.mass?e.mass+' u':'not listed (no stable isotopes)'}</dd></div><div><dt>Group · Period</dt><dd>${g?'Group '+g:'f-block (no group number)'} · Period ${perOf(z)}</dd></div><div><dt>Classification</dt><dd>${clsOf(z)==='synthetic'?'synthetic; properties largely unknown':clsOf(z)}</dd></div><div><dt>Family</dt><dd>${FAMN[famOf(z)]}</dd></div>${sh?`<div><dt>Electron arrangement</dt><dd>${sh.join('-')}</dd></div><div><dt>Valence electrons</dt><dd>${valOf(z)}</dd></div>`:''}</dl></div>`}
+const fbB=f=>f?`<p class="fb ${f[0]?'ok':'no'}" aria-live="polite">${f[1]}</p>`:'';
+const numv=v=>{const s=String(v==null?'':v).replace(/[\s,]/g,'').replace('−','-');return s===''||isNaN(+s)?NaN:+s};
+/* tap-to-place + drag helper: items [data-card] and targets [data-drop] */
+function wireDnD(root,onDrop){let pick=null;const items=$$('[data-card]',root),tg=$$('[data-drop]',root);
+ items.forEach(it=>{it.setAttribute('draggable','true');it.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',it.dataset.card);e.dataTransfer.effectAllowed='move'});
+  it.addEventListener('click',e=>{e.stopPropagation();items.forEach(x=>x.classList.remove('picked'));if(pick===it.dataset.card){pick=null;return}pick=it.dataset.card;it.classList.add('picked');tg.forEach(t=>t.classList.add('armed'))})});
+ tg.forEach(t=>{t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('over')});t.addEventListener('dragleave',()=>t.classList.remove('over'));
+  t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('over');const c=e.dataTransfer.getData('text/plain');if(c)onDrop(c,t.dataset.drop)});
+  t.addEventListener('click',()=>{if(pick){const c=pick;pick=null;onDrop(c,t.dataset.drop)}})})}
+
+/* ---------- sound (optional; off by default) ---------- */
+let AC=null;const sndOn=()=>{try{return localStorage.getItem('al-sound')==='1'}catch(e){return false}};
+function beep(kind){if(!sndOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,f={up:[300,700],down:[700,300],ok:[660,990],no:[220,160]}[kind]||[440,440];
+ o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.25);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+/* ---------- stage bar: 4 stages + 10-minute clock ---------- */
+function stageBar(k){const t=S.t||0,mm=Math.floor(t/60),ss=String(t%60).padStart(2,'0');return `<div class="stagebar labpanel"><div class="stages" role="list">${STG.map(([kk,l],i)=>`<button role="listitem" data-go="${kk}" class="stg ${kk===k?'on':''} ${DONE[kk]()?'done':''}" aria-current="${kk===k}"><span>${i+1}</span>${l}${DONE[kk]()?' ✓':''}</button>`).join('')}</div>
+ <div class="clockbox"><span class="clk" id="clk" aria-label="Time on task">⏱ ${mm}:${ss} / 15:00</span><div class="tbar" aria-hidden="true"><i id="tbarI" style="width:${Math.min(100,t/9)}%"></i></div></div>
+ <div class="row"><button class="btn ghost sm" id="sndB" aria-pressed="${sndOn()}">${sndOn()?'🔊 Sound on':'🔇 Sound off'}</button></div></div>`}
+function wireStage(){const sb=$('#sndB');if(sb)sb.onclick=()=>{try{localStorage.setItem('al-sound',sndOn()?'0':'1')}catch(e){}sb.textContent=sndOn()?'🔊 Sound on':'🔇 Sound off';sb.setAttribute('aria-pressed',String(sndOn()));beep('ok')};
+ const kb=$('#keyB');if(kb)kb.onclick=()=>{const p=$('#keyP');if(p.hidden){if(!confirm('Show the teacher answer key? (Students: please close it.)'))return;p.innerHTML=keyHTML();p.hidden=false;kb.setAttribute('aria-expanded','true');const rs=$('#resetAll');if(rs)rs.onclick=()=>{if(!confirm('Reset the entire activity for this browser?'))return;const v=S.view;S=DEF();save();show('m1')}}else{p.hidden=true;kb.setAttribute('aria-expanded','false')}}}
+setInterval(()=>{if(document.hidden||!S)return;if(S.m6&&S.m6.sub)return;S.t=(S.t||0)+1;if(S.t%5===0)save();const c=document.getElementById('clk');if(c){const mm=Math.floor(S.t/60),ss=String(S.t%60).padStart(2,'0');c.textContent=`⏱ ${mm}:${ss} / 15:00`;const b=document.getElementById('tbarI');if(b)b.style.width=Math.min(100,S.t/9)+'%'}},1000);
+
+/* ---------- shared helpers ---------- */
+let lastAct=null;const goA=k=>lastAct===k&&!still()?'go':'';
+function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const rng=seed=>{let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}};
+const MIN='−';
+/* nucleus: sunflower packing of np protons + nn neutrons. o: {R, max, r, hlN, anim, attr(t)} */
+function nucG(cx,cy,np,nn,o={}){const tot=np+nn;if(!tot)return '';const c=Math.min(o.max||9,(o.R||40)/Math.sqrt(tot+.5)),r=o.r||c*.95,seq=[];let a=0,b=0;
+ for(let i=0;i<tot;i++){if(a<np&&(b>=nn||a*nn<=b*np)){seq.push('p');a++}else{seq.push('n');b++}}
+ let ni=0;const it=seq.map((t,k)=>{const rad=tot===1?0:c*Math.sqrt(k+.5),ang=k*2.39996;return {t,x:cx+rad*Math.cos(ang),y:cy+rad*Math.sin(ang),ni:t==='n'?ni++:-1}});
+ let g='';for(let k=it.length-1;k>=0;k--){const q=it[k],hl=o.hlN&&q.t==='n'&&q.ni>=nn-o.hlN;
+  g+=`<circle class="${hl?'hn '+(o.anim||''):''} ${o.cls?o.cls(q.t):''}" ${o.attr?o.attr(q.t):''} cx="${f1(q.x)}" cy="${f1(q.y)}" r="${f1(r)}" fill="${q.t==='p'?'var(--pro)':'var(--neu)'}" stroke="var(--particle-edge)" stroke-width=".8"/>`}
+ return g}
+const eDot=(x,y,r=6.5,extra='')=>`<circle ${extra} cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".8"/>`;
+function cloudDef(id,op=.3){return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="var(--ele)" stop-opacity="${op}"/><stop offset=".75" stop-color="var(--ele)" stop-opacity="${op/2.5}"/><stop offset="1" stop-color="var(--ele)" stop-opacity="0"/></radialGradient></defs>`}
+function mcq(id,Q,ans,ord){return `<p><b>${Q.q}</b></p><div class="stack" style="gap:4px">${ord.map((i,pos)=>`<button class="optb ${ans===i?(i===Q.a?'right':'wrong'):''}" data-q="${id}" data-i="${i}"><b>${'ABCD'[pos]}.</b> ${Q.o[i]}</button>`).join('')}</div>${ans!=null?fbB(ans===Q.a?[true,'✓ '+Q.why]:[false,Q.no||'Not quite. Try again.']):''}`}
+function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},3200)}
+const keyClick=el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
+
+/* ---------- Part 1: historical development of the atom ---------- */
+const MOD=[
+ {k:'dalton',who:'John Dalton',yr:'1803',name:'Solid sphere model',pts:['All matter is made of tiny particles called atoms.','Dalton proposed that atoms are indivisible: they cannot be split into smaller pieces.','Atoms of different elements have different properties (and different masses).']},
+ {k:'thomson',who:'J. J. Thomson',yr:'1897–1904',name:'Plum pudding model',pts:['In a cathode ray tube, the ray bends toward the positive plate in an electric field, so it is made of negatively charged particles.','Thomson discovered the electron (1897).','His model placed electrons inside a sphere of positively charged matter, like plums in a pudding.']},
+ {k:'rutherford',who:'Ernest Rutherford',yr:'1911',name:'Nuclear model',pts:['Positively charged alpha particles were fired at a very thin sheet of gold foil.','Most passed straight through, so the atom is mostly empty space.','A few were deflected and very few bounced back, so the positive charge and nearly all the mass are packed into a tiny, dense nucleus.']},
+ {k:'bohr',who:'Niels Bohr',yr:'1913',name:'Energy level model',pts:['Electrons occupy specific, allowed energy levels around the nucleus.','An electron can move between levels by absorbing or releasing a specific amount of energy. This helped explain the bright-line spectrum of hydrogen.','A simplified historical model: it works well for hydrogen but not for atoms with many electrons.']},
+ {k:'chadwick',who:'James Chadwick',yr:'1932',name:'Neutron discovery',pts:['Chadwick discovered the neutron, a particle with no charge, in the nucleus.','Neutrons add to the mass of the atom (about the same mass as a proton).','Different numbers of neutrons explain isotopes of the same element.']},
+ {k:'modern',who:'Modern quantum model',yr:'1920s–today',name:'Electron cloud',pts:['Electrons are described by probability: regions where they are likely to be found, not fixed circular paths.','The cloud is densest where an electron is most likely to be.','This is the most accurate model of electron behavior used today.']}];
+const DQ={q:'What important feature was missing from Dalton’s model?',o:['Internal structure: the subatomic particles inside the atom','The idea that all matter is made of atoms','The idea that atoms of different elements are different'],a:0,why:'Dalton pictured atoms as solid spheres with nothing inside. Later experiments revealed electrons, a nucleus, protons and neutrons.',no:'Dalton did propose that idea. Think about what is inside his solid sphere.'};
+const RQ={q:'What did Rutherford conclude from the gold-foil experiment?',o:['Atoms contain a small, dense, positively charged nucleus and are mostly empty space.','Atoms are solid, indivisible spheres.','Electrons are spread evenly through a sphere of positive charge.','Electrons travel in fixed energy levels.'],a:0,why:'Most alpha particles passed through (mostly empty space). The few that bounced back hit something small, dense and positive: the nucleus.',no:'Not quite. Why would most particles pass straight through while a very few bounce back?'};
+const SCI=['Dalton','Thomson','Rutherford','Bohr','Chadwick'],SYR={Dalton:1803,Thomson:1897,Rutherford:1911,Bohr:1913,Chadwick:1932};
+const CONTR=['Atoms are tiny, solid, indivisible spheres','Discovered the electron with a cathode ray tube','Discovered the small, dense, positive nucleus (gold foil)','Electrons occupy specific energy levels','Discovered the neutron in the nucleus'];
+function daltonSVG(rev){return `<svg viewBox="0 0 200 150" class="msvg" role="img" aria-label="Dalton’s model: a solid sphere with no internal parts"><defs><radialGradient id="gdal" cx=".35" cy=".35"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/></radialGradient></defs><circle cx="100" cy="72" r="52" fill="url(#gdal)" stroke="#334155"/>${rev?'<text x="100" y="142" text-anchor="middle" font-size="12" fill="var(--ink)">solid, indivisible sphere</text>':'<text x="100" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">?</text>'}</svg>`}
+function crtSVG(on){const end=on?[298,36]:[298,75];return `<svg viewBox="0 0 320 162" class="msvg" role="img" aria-label="Cathode ray tube: ${on?'with the electric field on, the beam bends toward the positive plate':'the beam travels straight across the tube'}">
+ <path d="M38 40 H128 L290 12 Q302 12 302 24 V126 Q302 138 290 138 L128 110 H38 Q18 110 18 90 V60 Q18 40 38 40 Z" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="30" y="55" width="6" height="40" fill="#475569"/><text x="33" y="156" text-anchor="middle" font-size="10" fill="var(--ink)">− cathode</text>
+ <rect x="80" y="50" width="5" height="18" fill="#94a3b8"/><rect x="80" y="82" width="5" height="18" fill="#94a3b8"/><text x="90" y="156" text-anchor="middle" font-size="10" fill="var(--ink)">+ anode</text>
+ <rect x="150" y="44" width="70" height="5" fill="${on?'#dc2626':'#94a3b8'}"/><rect x="150" y="101" width="70" height="5" fill="${on?'#2563eb':'#94a3b8'}"/>
+ <text x="185" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="${on?'#dc2626':'var(--muted)'}">${on?'+':''}</text><text x="185" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="${on?'#2563eb':'var(--muted)'}">${on?'−':''}</text>
+ <text x="185" y="156" text-anchor="middle" font-size="10" fill="var(--ink)">${on?'electric field ON':'plates (field off)'}</text>
+ <path class="beam ${still()?'':'run'}" d="${on?'M36 75 H150 Q205 75 298 36':'M36 75 H298'}" fill="none" stroke="#16a34a" stroke-width="3"/>
+ <circle class="spot ${still()?'':'run'}" cx="${end[0]}" cy="${end[1]}" r="6" fill="#4ade80"/><text x="290" y="156" text-anchor="end" font-size="10" fill="var(--ink)">screen</text></svg>`}
+const PLUME=[[62,52],[106,44],[86,80],[52,96],[122,92],[76,116],[112,120]];
+function plumSVG(){let g=`<svg viewBox="0 0 170 150" class="msvg" style="max-width:220px" role="img" aria-label="Plum pudding model: electrons scattered through a sphere of positive charge. Each electron can be clicked."><circle cx="85" cy="78" r="64" fill="color-mix(in srgb,var(--pro) 22%,var(--panel))" stroke="var(--pro)"/>`;
+ [[40,70],[70,30],[100,70],[130,60],[95,105],[60,135],[135,115],[45,115],[85,50]].forEach(([x,y])=>g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--pro)" pointer-events="none">+</text>`);
+ PLUME.forEach(([x,y])=>g+=`<g class="pe" data-eclick="1" tabindex="0" role="button" aria-label="Electron: click to reveal its charge">${eDot(x,y,9)}<text x="${x}" y="${y+4}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--panel)" pointer-events="none">−</text></g>`);
+ return g+'</svg>'}
+const TRAJ=[[64,'s'],[68,'s'],[72,'s'],[76,'d',-28],[80,'s'],[84,'s'],[88,'d',50],[92,'s'],[96,'b',192],[100,'s'],[104,'s'],[108,'d',30],[112,'s'],[116,'s']];
+function trajPts([y,t,ang]){let dx=1,dy=0;if(t!=='s'){const a=ang*Math.PI/180;dx=Math.cos(a);dy=Math.sin(a)}const oy=y-90,b=oy*dy,c=oy*oy-88*88,tt=-b+Math.sqrt(b*b-c);return [[46,y],[200,y],[200+dx*tt,y+dy*tt]]}
+let goldBusy=false;
+function goldSVG(fired){const P=TRAJ.map(trajPts),col={s:'var(--muted)',d:'#f97316',b:'#dc2626'};
+ return `<svg viewBox="0 0 320 182" class="msvg" style="max-width:420px" id="gfs" role="img" aria-label="Gold foil experiment: alpha particles fired from a source at thin gold foil, surrounded by a detector screen.${fired?' Result: most passed straight through, three were deflected and one bounced back.':''}">
+ <circle cx="200" cy="90" r="88" fill="none" stroke="var(--muted)" stroke-dasharray="4 5"/><text x="200" y="178" text-anchor="middle" font-size="10" fill="var(--muted)">detector screen</text>
+ <rect x="6" y="58" width="40" height="64" rx="4" fill="#475569"/><text x="26" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">α</text><text x="26" y="134" text-anchor="middle" font-size="10" fill="var(--ink)">source</text>
+ <rect x="198" y="18" width="4" height="144" fill="#eab308"/><text x="206" y="14" font-size="10" fill="var(--ink)">gold foil</text>
+ ${fired?P.map((p,i)=>`<polyline points="${p.map(q=>q.map(f1).join(',')).join(' ')}" fill="none" stroke="${col[TRAJ[i][1]]}" stroke-width="${TRAJ[i][1]==='s'?1.2:2}" opacity="${TRAJ[i][1]==='s'?.6:1}"/><circle cx="${f1(p[2][0])}" cy="${f1(p[2][1])}" r="3" fill="${col[TRAJ[i][1]]}"/>`).join(''):''}
+ <g id="gfp"></g></svg>`}
+function fireGold(done){const g=$('#gfp');if(!g){done();return}const P=TRAJ.map(trajPts);g.innerHTML=P.map(()=>'<circle r="3.6" cx="-20" cy="-20" fill="#f97316" stroke="#7c2d12" stroke-width=".6"/>').join('');
+ const cs=[...g.children],L=P.map(p=>[p[1][0]-p[0][0],Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1])]),t0=performance.now(),v=.2;
+ const step=now=>{if(!document.contains(g)){goldBusy=false;return}let all=true;P.forEach((p,i)=>{const d=(now-t0-i*140)*v,[l1,l2]=L[i];if(d<0){all=false;return}let x,y;
+  if(d<l1){x=p[0][0]+d;y=p[0][1];all=false}else if(d<l1+l2){const k=(d-l1)/l2;x=lerp(p[1][0],p[2][0],k);y=lerp(p[1][1],p[2][1],k);all=false}else{x=p[2][0];y=p[2][1]}
+  cs[i].setAttribute('cx',f1(x));cs[i].setAttribute('cy',f1(y))});if(all)done();else requestAnimationFrame(step)};requestAnimationFrame(step)}
+function morphSVG(to){return `<svg viewBox="0 0 200 165" class="msvg mor ${to?'to':''}" id="morph" style="max-width:240px" role="img" aria-label="${to?'Rutherford’s nuclear model: a tiny positive nucleus with electrons far away; mostly empty space':'Thomson’s model: electrons inside a sphere of positive charge'}">
+ <circle class="ps" cx="100" cy="82" r="60" fill="color-mix(in srgb,var(--pro) 30%,var(--panel))" stroke="var(--pro)" stroke-width="${to?10:1}"/>
+ <g class="plus">${[[70,62],[120,60],[95,105],[65,100],[130,100]].map(([x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--pro)">+</text>`).join('')}</g>
+ ${PLUME.map(([x,y],i)=>{const a=(-90+i*360/7)*Math.PI/180;return `<circle class="me" style="--tx:${f1(100+72*Math.cos(a)-x-15)}px;--ty:${f1(82+72*Math.sin(a)-y-4)}px" cx="${x+15}" cy="${y+4}" r="5.5" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".8"/>`}).join('')}
+ <g class="lab2"><text x="100" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="var(--pro)">tiny + nucleus</text><text x="100" y="112" text-anchor="middle" font-size="10" fill="var(--muted)">mostly empty space</text></g></svg>`}
+function bohrHSVG(n,drop){const R=[24,44,64,84],r=R[n-1];return `<svg viewBox="0 0 230 190" class="msvg" style="max-width:260px" role="img" aria-label="Bohr model of hydrogen with energy levels n = 1 to 4; the electron is in level ${n}">
+ ${R.map((rr,i)=>`<circle cx="115" cy="95" r="${rr}" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="${115+rr*0.72+3}" y="${95-rr*0.72-2}" font-size="9" fill="var(--muted)">n=${i+1}</text>`).join('')}
+ <circle cx="115" cy="95" r="7" fill="var(--pro)" stroke="var(--particle-edge)"/>
+ <g class="orb ${still()?'':'run'}" style="transform-origin:115px 95px">${eDot(115+r,95,6)}</g>
+ ${drop?`<g class="photon ${goA('bohr')}"><path d="M150 60 q6 -8 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#ef4444" stroke-width="2.5" transform="rotate(-35 150 60)"/><text x="196" y="22" font-size="10" font-weight="800" fill="#ef4444">light</text></g>`:''}</svg>`}
+function chadSVG(hl){return `<svg viewBox="0 0 200 150" class="msvg" style="max-width:240px" role="img" aria-label="A carbon nucleus with 6 protons (red) and 6 neutrons (blue)${hl?'; the neutrons are highlighted':''}">${nucG(100,70,6,6,{R:40,max:13,hlN:hl?6:0,anim:goA('chn')})}<text x="100" y="140" text-anchor="middle" font-size="11" fill="var(--ink)">carbon nucleus: 6 p⁺ + 6 n⁰</text></svg>`}
+function cloudSVG(cmp){const r=rng(7);let d='';for(let i=0;i<260;i++){const u=r(),rad=Math.min(84,62*Math.sqrt(-Math.log(1-u*.999))*.62+6),a=r()*Math.PI*2;d+=`<circle cx="${f1(100+rad*Math.cos(a))}" cy="${f1(88+rad*Math.sin(a))}" r="1.7" fill="var(--ele)" opacity=".75"/>`}
+ return `<svg viewBox="0 0 200 180" class="msvg" style="max-width:250px" role="img" aria-label="Electron cloud: dots are densest near the nucleus, showing where electrons are most likely to be"><g class="cloudg ${still()?'':'run'}">${d}</g><circle cx="100" cy="88" r="5" fill="var(--pro)" stroke="var(--particle-edge)"/>${cmp?'<circle cx="100" cy="88" r="44" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/><text x="100" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">dashed = Bohr’s fixed path (replaced)</text>':''}</svg>`}
+function modelPanel(k){const st=S.m1,M=MOD.find(m=>m.k===k);let L='',X='';const vis=k!=='dalton'||st.dal;
+ if(k==='dalton'){L=`<button class="molb" id="dalB" aria-label="${st.dal?'Dalton’s solid sphere model':'Click the sphere to reveal Dalton’s model'}">${daltonSVG(st.dal)}<span>${st.dal?'Solid sphere: no parts inside':'Click the sphere'}</span></button>`;X=st.dal?mcq('dq',DQ,st.dq,st.dqo):'<p class="small muted">Click the sphere to reveal Dalton’s model and a question.</p>'}
+ if(k==='thomson'){L=`${crtSVG(st.field)}<div class="row"><button class="btn sm" id="fieldB">${st.field?'Turn the field off':'⚡ Turn on the electric field'}</button></div>${plumSVG()}<p class="small muted">Click an electron (gray) in the plum pudding model.</p>`;
+  X=`${st.field?'<p class="note small">The beam bends toward the <b>positive</b> plate, so the particles in it must be <b>negative</b>. These particles are electrons.</p>':'<p class="small muted">Turn on the electric field to test the cathode ray.</p>'}${st.eShow?`<div class="pcard ${goA('e')?'pop':''}" style="--c:var(--ele)"><p style="margin:0"><b>Electron (e⁻)</b>: charge <b>−1</b>. Its mass is tiny, about 1/1836 of a proton.</p></div>`:''}`}
+ if(k==='rutherford'){L=`${goldSVG(st.fired)}<div class="row"><button class="btn sm" id="fireB" ${goldBusy?'disabled':''}>${st.fired?'↺ Fire again':'▶ Fire alpha particles'}</button></div>${st.fired?'<p class="small"><b>Results:</b> 10 straight through (gray) · 3 deflected (orange) · 1 bounced back (red)</p>':''}
+  <div class="row"><button class="btn ghost sm" id="morphB">${st.morph?'↺ Back to Thomson’s model':'Show the change: Thomson → Rutherford'}</button></div>${morphSVG(st.morph)}`;
+  X=st.fired?mcq('rq',RQ,st.rq,st.rqo):'<p class="small muted">Fire the alpha particles first, then answer the question.</p>'}
+ if(k==='bohr'){L=`${bohrHSVG(st.bn,st.bdrop)}<div class="row"><button class="btn sm" id="bohrB">${st.bn===1?'⬆ Absorb energy (n = 1 → 3)':'⬇ Release energy (n = 3 → 1)'}</button></div>`;
+  X=`<p class="small">${st.bn===3?'The electron <b>absorbed</b> energy and jumped to a higher allowed level.':st.bdrop?'The electron fell back and <b>released</b> energy as light: one line in hydrogen’s bright-line spectrum.':'The electron is in the lowest level (n = 1).'}</p><p class="note small"><b>Simplified historical model.</b> Real electrons do not travel in fixed circular orbits. Bohr’s model works well for hydrogen but not for atoms with many electrons.</p>`}
+ if(k==='chadwick'){L=`${chadSVG(st.chn)}<div class="row"><button class="btn sm" id="chnB">${st.chn?'Hide highlight':'🔍 Highlight the neutrons'}</button></div>`;X=st.chn?'<p class="small">Neutrons (blue) have <b>no charge</b>, so they were hard to detect. Chadwick found them in 1932, 21 years after the nucleus.</p>':''}
+ if(k==='modern'){L=`${cloudSVG(st.cmp)}<div class="row"><button class="btn sm" id="cmpB">${st.cmp?'Hide Bohr’s path':'Compare with Bohr’s path'}</button></div>`;X=st.cmp?'<p class="small">Bohr drew one fixed path. The modern model shows a <b>probability cloud</b> instead.</p>':''}
+ return `<div class="card mgrid ${goA('tl')?'pop':''}"><div class="stack">${L}</div><div><p class="eyebrow">${M.yr}</p><h3>${M.who}: ${M.name}</h3>${vis?`<ul class="pts">${M.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}${X}</div></div>`}
+function matchHTML(){const st=S.m1;return `<h3>Match each scientist to the contribution</h3><table class="mtab"><tbody>${SCI.map((n,i)=>{const v=st.mt[n],mk=st.mchk&&v!=null&&v!==''?(+v===i?'ok':'no'):'';
+  return `<tr><td><b>${n}</b><br><span class="small muted">${SYR[n]}</span></td><td><select data-mt="${n}" data-key="mt${n}" aria-label="Contribution for ${n}"><option value="">Choose…</option>${st.mo.map(j=>`<option value="${j}" ${String(v)===String(j)?'selected':''}>${CONTR[j]}</option>`).join('')}</select></td><td>${mk==='ok'?'<span class="okt">✓</span>':mk==='no'?'<span class="not">✗</span>':''}</td></tr>`}).join('')}</tbody></table>
+ <div class="row"><button class="btn" id="mtChk">✔ Check matches</button></div>${st.mchk?fbB(st.matchOK?[true,'✓ All five matched. Each discovery added a piece the earlier models were missing.']:[false,`${SCI.filter((n,i)=>+st.mt[n]===i&&st.mt[n]!=='').length} of 5 correct. Fix the rows marked ✗.`]):''}`}
+function timelineCard(){const st=S.m1,ord=st.ord,pool=st.pp.filter(n=>!ord.includes(n)),full=ord.every(Boolean);
+ return `<div class="card"><h3>Timeline challenge</h3><p>Put the five scientists in historical order, earliest first. Drag a card into a box, or tap a card and then tap a box. Tap a placed card to remove it.</p>
+ <div class="tray">${pool.length?pool.map(n=>`<button class="scard" data-card="${n}">${n}</button>`).join(''):'<span class="small muted">All cards placed.</span>'}</div>
+ <div class="slots">${ord.map((n,i)=>{const mk=st.ordChk&&n?(n===SCI[i]?'ok':'no'):'';return `<div class="slot ${mk}" data-drop="s${i}" tabindex="0" role="button" aria-label="Position ${i+1}: ${n||'empty'}"><span class="small muted">${i+1}${i===0?' · earliest':i===4?' · latest':''}</span>${n?`<button class="scard" data-unslot="${i}" aria-label="Remove ${n}">${n}</button>`:''}${st.ordOK?`<span class="small">${SYR[n]}</span>`:mk?`<span class="small ${mk==='ok'?'okt':'not'}">${mk==='ok'?'✓':'✗'}</span>`:''}</div>`}).join('')}</div>
+ <div class="row"><button class="btn" id="ordChk" ${full&&!st.ordOK?'':'disabled'}>✔ Check order</button><button class="btn ghost sm" id="ordClr">↺ Try again</button></div>
+ <div aria-live="polite">${st.ordChk?(st.ordOK?fbB([true,'✓ Correct: Dalton (1803) → Thomson (1897) → Rutherford (1911) → Bohr (1913) → Chadwick (1932). Each experiment revealed something the earlier model could not explain.']):fbB([false,`${ord.filter((n,i)=>n===SCI[i]).length} of 5 are in the right place. Check the dates on the timeline above, then try again.`])):''}</div>
+ ${st.ordOK?matchHTML():''}</div>`}
+const m1Done=()=>{const s=S.m1;return MOD.every(m=>s.seen[m.k])&&s.dq===DQ.a&&s.rq===RQ.a&&!!s.ordOK&&!!s.matchOK};
+function m1(){const st=S.m1,k=st.sc;if(!st.dqo||!st.pp||!st.mo){st.dqo=shuf(3);st.rqo=shuf(4);st.pp=shuf(5).map(i=>SCI[i]);st.mo=shuf(5);save()}
+ return `<section>${stageBar('m1')}<div class="shead"><div class="t"><p class="eyebrow">Part 1 · Historical development of the atom · 2 min</p><h2>Atomic model timeline</h2><p>Click each model on the timeline. Each time, new evidence changed the model.</p></div></div>
+ <div class="tline" role="tablist" aria-label="Atomic models">${MOD.map(m=>`<button role="tab" data-sc="${m.k}" aria-selected="${k===m.k}" class="${st.seen[m.k]?'done':''}"><small>${m.yr}</small><b>${m.who}</b><span class="small">${m.name}${st.seen[m.k]?' ✓':''}</span></button>`).join('')}</div>
+ ${k?modelPanel(k):'<p class="note">Start with <b>John Dalton (1803)</b>: click the first card on the timeline.</p>'}
+ ${timelineCard()}
+ <div aria-live="polite">${st.hint?'<p class="hint"><b>Hint:</b> open all six models. Answer the Dalton and Rutherford questions. For the challenge, use the years on the timeline cards.</p>':''}</div>
+ <div class="row"><button class="btn ghost sm" id="hint1">💡 Hint</button><button class="btn ghost sm" id="rst1">↺ Reset</button></div>
+ ${m1Done()?'<div class="note"><b>✓ Timeline complete.</b> Atomic models changed as new experimental evidence became available.</div>':`<p class="small muted">To finish: open all 6 models (${MOD.filter(m=>st.seen[m.k]).length}/6), answer the Dalton and Rutherford questions, then order and match the scientists.</p>`}${navBar('m1')}</section>`}
+function m1w(){const st=S.m1,rr=()=>show('m1',true);wireStage();
+ $$('[data-sc]').forEach(b=>b.onclick=()=>{st.sc=b.dataset.sc;st.seen[st.sc]=1;lastAct='tl';save();rr();lastAct=null});
+ const dal=$('#dalB');if(dal)dal.onclick=()=>{st.dal=1;beep('up');save();rr()};
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q,i=+b.dataset.i,Q=q==='dq'?DQ:RQ;st[q]=i;beep(i===Q.a?'ok':'no');save();rr()});
+ const fb=$('#fieldB');if(fb)fb.onclick=()=>{st.field=st.field?0:1;beep('up');save();rr()};
+ $$('[data-eclick]').forEach(g=>{g.addEventListener('click',()=>{st.eShow=1;lastAct='e';beep('ok');save();rr();lastAct=null});keyClick(g)});
+ const fi=$('#fireB');if(fi)fi.onclick=()=>{if(goldBusy)return;if(still()){st.fired=1;save();rr();return}st.fired=0;goldBusy=true;save();rr();fireGold(()=>{goldBusy=false;st.fired=1;save();if(S.view==='m1'&&S.m1.sc==='rutherford')rr()})};
+ const mb=$('#morphB');if(mb)mb.onclick=()=>{st.morph=st.morph?0:1;save();const m=$('#morph');if(m&&!still()){m.classList.toggle('to',!!st.morph);mb.disabled=true;setTimeout(rr,1500)}else rr()};
+ const bb=$('#bohrB');if(bb)bb.onclick=()=>{if(st.bn===1){st.bn=3;st.bdrop=0;beep('up')}else{st.bn=1;st.bdrop=1;beep('down')}lastAct='bohr';save();rr();lastAct=null};
+ const cb=$('#chnB');if(cb)cb.onclick=()=>{st.chn=st.chn?0:1;lastAct='chn';save();rr();lastAct=null};
+ const cm=$('#cmpB');if(cm)cm.onclick=()=>{st.cmp=st.cmp?0:1;save();rr()};
+ wireDnD($('#views'),(c,to)=>{if(!/^s\d$/.test(to)||!SCI.includes(c))return;const i=+to[1],j=st.ord.indexOf(c);if(j>=0)st.ord[j]=null;st.ord[i]=c;st.ordChk=0;st.ordOK=0;save();rr()});
+ $$('.slot').forEach(keyClick);
+ $$('[data-unslot]').forEach(b=>b.onclick=e=>{e.stopPropagation();st.ord[+b.dataset.unslot]=null;st.ordChk=0;st.ordOK=0;save();rr()});
+ const oc=$('#ordChk');if(oc)oc.onclick=()=>{st.ordChk=1;st.ordOK=st.ord.every((n,i)=>n===SCI[i])?1:0;beep(st.ordOK?'ok':'no');save();rr()};
+ $('#ordClr').onclick=()=>{st.ord=[null,null,null,null,null];st.ordChk=0;st.ordOK=0;save();rr()};
+ $$('[data-mt]').forEach(s=>s.onchange=()=>{st.mt[s.dataset.mt]=s.value;st.mchk=0;st.matchOK=0;save();rr()});
+ const mc=$('#mtChk');if(mc)mc.onclick=()=>{st.mchk=1;st.matchOK=SCI.every((n,i)=>st.mt[n]!==''&&st.mt[n]!=null&&+st.mt[n]===i)?1:0;beep(st.matchOK?'ok':'no');save();rr()};
+ $('#hint1').onclick=()=>{st.hint=1;save();rr()};$('#rst1').onclick=()=>{S.m1=DEF().m1;save();rr()};wireNav()}
+
+/* ---------- Part 2: subatomic particles ---------- */
+const PART={p:{n:'Proton',sym:'p⁺',chg:'+1',loc:'Nucleus',mass:'About 1 u',imp:'Determines the identity of an element: atomic number = number of protons.',c:'var(--pro)'},
+ n:{n:'Neutron',sym:'n⁰',chg:'0',loc:'Nucleus',mass:'About 1 u',imp:'Adds to the mass of the atom and distinguishes isotopes of the same element.',c:'var(--neu)'},
+ e:{n:'Electron',sym:'e⁻',chg:'−1',loc:'Electron cloud, outside the nucleus',mass:'About 1/1836 of a proton (almost 0)',imp:'Takes part in chemical bonding and determines the electrical charge of an ion.',c:'var(--ele)'}};
+const PK=['p','n','e'];
+const LABS=['Proton','Neutron','Electron','Nucleus','Electron cloud'],LANS={A:'Proton',B:'Neutron',C:'Electron',D:'Nucleus',E:'Electron cloud'};
+const CPQ=[{q:'1. What is the charge of the nucleus?',o:['+8','0','+16','−8'],a:0,why:'The nucleus holds 8 protons (+1 each) and 8 neutrons (0 each), so its charge is +8.',no:'Not quite. Only the protons in the nucleus are charged; neutrons have 0 charge.'},
+ {q:'2. Where are the electrons located?',o:['In the electron cloud surrounding the nucleus','Inside the nucleus with the protons','Attached to the neutrons','Spread evenly through a sphere of positive charge'],a:0,why:'Electrons are found in the electron cloud, the large region around the tiny nucleus.',no:'Not quite. Only protons and neutrons are in the nucleus.'},
+ {q:'3. Why is the atom electrically neutral?',o:['Eight positive proton charges balance eight negative electron charges.','The neutrons cancel out the charges.','The protons and neutrons cancel each other.','Electrons have no charge.'],a:0,why:'+8 from the protons and −8 from the electrons add up to 0.',no:'Not quite. Neutrons have no charge, so they cannot cancel anything. Compare the protons and electrons.'}];
+function expSVG(sel){const r=rng(11);let e='';for(let i=0;i<8;i++){const a=i*Math.PI/4+r()*.5,rad=58+r()*38;e+=eDot(150+rad*Math.cos(a),120+rad*Math.sin(a),7,`class="pe ${sel==='e'?'psel':''}" data-part="e" tabindex="0" role="button" aria-label="Electron"`)}
+ return `<svg viewBox="0 0 300 240" class="msvg" role="img" aria-label="An atom: a nucleus of protons and neutrons in the center and electrons in the cloud around it. Click a particle.">${cloudDef('gx')}<circle cx="150" cy="120" r="112" fill="url(#gx)"/>${e}${nucG(150,120,8,8,{R:24,max:9,cls:t=>'pe '+(sel===t?'psel':''),attr:t=>`data-part="${t}" tabindex="0" role="button" aria-label="${PART[t].n}"`})}<text x="150" y="234" text-anchor="middle" font-size="10" fill="var(--muted)">electron cloud</text></svg>`}
+function labSVG(){const tag=(x,y,l,tx,ty)=>`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="var(--ink)" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="12" fill="var(--accent)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-ink)">${l}</text>`;
+ return `<svg viewBox="0 0 320 220" class="msvg" style="max-width:400px" role="img" aria-label="Unlabeled atom diagram with markers A to E. A points to a red particle in the nucleus, B to a blue particle in the nucleus, C to a gray particle outside the nucleus, D to the dashed boundary of the nucleus, E to the region around the nucleus.">${cloudDef('glab')}<circle cx="160" cy="110" r="95" fill="url(#glab)"/>
+ <circle cx="160" cy="110" r="21" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/>${[[152,104,'p'],[168,116,'p'],[168,104,'n'],[152,116,'n']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${t==='p'?'var(--pro)':'var(--neu)'}" stroke="var(--particle-edge)"/>`).join('')}
+ ${eDot(222,168,7)}${eDot(98,70,7)}${eDot(230,72,7)}
+ ${tag(36,30,'A',146,100)}${tag(290,28,'B',174,100)}${tag(296,196,'C',228,172)}${tag(36,196,'D',145,125)}${tag(30,110,'E',86,128)}</svg>`}
+function cpSVG(){const r=rng(5);let e='';for(let i=0;i<8;i++){const a=i*Math.PI/4+.3,rad=60+r()*25;e+=eDot(130+rad*Math.cos(a),105+rad*Math.sin(a),6)}return `<svg viewBox="0 0 260 220" class="msvg" style="max-width:280px" role="img" aria-label="An atom with 8 protons and 8 neutrons in the nucleus and 8 electrons around it">${cloudDef('gcp')}<circle cx="130" cy="105" r="100" fill="url(#gcp)"/>${e}${nucG(130,105,8,8,{R:22,max:8})}<text x="130" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">8 p⁺ · 8 n⁰ · 8 e⁻</text></svg>`}
+const m2Done=()=>{const s=S.m2;return PK.every(t=>s.seen[t])&&!!s.labOK&&PK.every(t=>s.chg[t]===PART[t].chg)&&CPQ.every((Q,i)=>s.cp[i]===Q.a)};
+function m2(){const st=S.m2;if(!st.lp||!st.cpo){st.lp=shuf(5);st.cpo=[shuf(4),shuf(4),shuf(4)];save()}const P=st.sel?PART[st.sel]:null,pool=st.lp.map(i=>LABS[i]).filter(l=>!Object.values(st.lab).includes(l));
+ return `<section>${stageBar('m2')}<div class="shead"><div class="t"><p class="eyebrow">Part 2 · Subatomic particles · 2 min</p><h2>Subatomic particle explorer</h2><p>Click a proton (red), neutron (blue) or electron (gray) to see its charge, location and mass.</p></div></div>
+ <div class="card mgrid"><div>${expSVG(st.sel)}<div class="chips" role="group" aria-label="Choose a particle">${PK.map(t=>`<button data-psel="${t}" aria-pressed="${st.sel===t}"><span class="pdot" style="--c:${PART[t].c}"></span>${PART[t].n}${st.seen[t]?' ✓':''}</button>`).join('')}</div><p class="small muted">Not to scale: a real nucleus is about 1/100,000 the width of the atom.</p></div>
+  <div class="stack">${P?`<div class="pcard ${goA('ps')?'pop':''}" style="--c:${P.c}"><h3><span class="pdot" style="--c:${P.c}"></span>${P.n} <span class="muted">${P.sym}</span></h3><div class="pfacts"><span class="fact"><b>Charge</b>${P.chg}</span><span class="fact"><b>Location</b>${P.loc}</span><span class="fact"><b>Relative mass</b>${P.mass}</span></div><p><b>Why it matters:</b> ${P.imp}</p></div>`:'<p class="note">Click any particle in the atom, or use the buttons below it.</p>'}
+  ${PK.some(t=>st.seen[t])?`<table class="tbl4"><thead><tr><th>Particle</th><th>Charge</th><th>Location</th><th>Mass</th></tr></thead><tbody>${PK.filter(t=>st.seen[t]).map(t=>`<tr><td>${PART[t].n} ${PART[t].sym}</td><td>${PART[t].chg}</td><td>${t==='e'?'Electron cloud':'Nucleus'}</td><td>${t==='e'?'≈ 1/1836':'≈ 1'}</td></tr>`).join('')}</tbody></table>`:''}</div></div>
+ <div class="card"><h3>Label the atom</h3><p>Drag each label to its letter, or tap a label and then tap a letter. Tap a placed label to remove it.</p>
+  <div class="mgrid"><div>${labSVG()}</div><div class="stack"><div class="tray">${pool.length?pool.map(l=>`<button class="scard" data-card="${l}">${l}</button>`).join(''):'<span class="small muted">All labels placed.</span>'}</div>
+  <div class="lrow">${'ABCDE'.split('').map(L=>{const v=st.lab[L],mk=st.labChk&&v?(v===LANS[L]?'ok':'no'):'';return `<div class="lslot ${mk}" data-drop="L${L}" tabindex="0" role="button" aria-label="Marker ${L}: ${v||'empty'}"><span class="tag">${L}</span>${v?`<button class="scard" data-unlab="${L}" aria-label="Remove ${v}">${v}</button>`:'<span class="small muted">drop a label</span>'}${mk?`<span class="${mk==='ok'?'okt':'not'}">${mk==='ok'?'✓':'✗'}</span>`:''}</div>`}).join('')}</div>
+  <div class="row"><button class="btn" id="labChk" ${Object.keys(st.lab).length===5?'':'disabled'}>✔ Check labels</button><button class="btn ghost sm" id="labClr">↺ Try again</button></div>
+  <div aria-live="polite">${st.labChk?(st.labOK?fbB([true,'✓ All five labels are correct. Protons and neutrons make up the nucleus; electrons are in the electron cloud.']):fbB([false,`${'ABCDE'.split('').filter(L=>st.lab[L]===LANS[L]).length} of 5 correct. Red = proton, blue = neutron, gray = electron.`])):''}</div></div></div></div>
+ <div class="card"><h3>Match each particle with its charge</h3>${PK.map(t=>{const v=st.chg[t];return `<div class="crow"><b><span class="pdot" style="--c:${PART[t].c}"></span>${PART[t].n}</b><div class="chips" role="group" aria-label="Charge of the ${PART[t].n}">${['+1','0','−1'].map(c=>`<button data-chg="${t}" data-v="${c}" aria-pressed="${v===c}">${c}</button>`).join('')}</div>${v?`<span class="${v===PART[t].chg?'okt':'not'}">${v===PART[t].chg?'✓ correct':'✗ try again'}</span>`:''}</div>`}).join('')}</div>
+ <div class="card"><h3>Checkpoint</h3><div class="mgrid"><div>${cpSVG()}</div><div class="stack">${CPQ.map((Q,i)=>mcq('cp'+i,Q,st.cp[i],st.cpo[i])).join('')}</div></div></div>
+ <div aria-live="polite">${st.hint?'<p class="hint"><b>Hint:</b> protons are positive (+1), neutrons are neutral (0) and electrons are negative (−1). Only protons and neutrons are in the nucleus.</p>':''}</div>
+ <div class="row"><button class="btn ghost sm" id="hint2">💡 Hint</button><button class="btn ghost sm" id="rst2">↺ Reset</button></div>
+ ${m2Done()?'<div class="note"><b>✓ Particles reviewed.</b> Protons and neutrons are in the nucleus; electrons are in the electron cloud.</div>':'<p class="small muted">To finish: view all 3 particles, label the atom, match the charges, and answer the checkpoint.</p>'}${navBar('m2')}</section>`}
+function m2w(){const st=S.m2,rr=()=>show('m2',true);wireStage();
+ const pick=t=>{st.sel=t;st.seen[t]=1;lastAct='ps';beep('up');save();rr();lastAct=null};
+ $$('[data-part]').forEach(c=>{c.addEventListener('click',()=>pick(c.dataset.part));keyClick(c)});
+ $$('[data-psel]').forEach(b=>b.onclick=()=>pick(b.dataset.psel));
+ wireDnD($('#views'),(c,to)=>{if(!/^L[A-E]$/.test(to)||!LABS.includes(c))return;const L=to[1];for(const k in st.lab)if(st.lab[k]===c)delete st.lab[k];st.lab[L]=c;st.labChk=0;st.labOK=0;save();rr()});
+ $$('.lslot').forEach(keyClick);
+ $$('[data-unlab]').forEach(b=>b.onclick=e=>{e.stopPropagation();delete st.lab[b.dataset.unlab];st.labChk=0;st.labOK=0;save();rr()});
+ const lc=$('#labChk');if(lc)lc.onclick=()=>{st.labChk=1;st.labOK='ABCDE'.split('').every(L=>st.lab[L]===LANS[L])?1:0;beep(st.labOK?'ok':'no');save();rr()};
+ $('#labClr').onclick=()=>{st.lab={};st.labChk=0;st.labOK=0;save();rr()};
+ $$('[data-chg]').forEach(b=>b.onclick=()=>{const t=b.dataset.chg;st.chg[t]=b.dataset.v;beep(st.chg[t]===PART[t].chg?'ok':'no');save();rr()});
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q.slice(2),i=+b.dataset.i;st.cp[qi]=i;beep(i===CPQ[qi].a?'ok':'no');save();rr()});
+ $('#hint2').onclick=()=>{st.hint=1;save();rr()};$('#rst2').onclick=()=>{S.m2=DEF().m2;save();rr()};wireNav()}
+
+/* ---------- Part 3: build an atom ---------- */
+const BCH=[['Carbon-12',6,12],['Oxygen-16',8,16],['Sodium-23',11,23]];
+const CAP={p:20,n:30,e:20},PNAME={p:'proton',n:'neutron',e:'electron'};
+const shl=e=>{const s=[];let left=e;for(const cap of [2,8,8,18]){if(left<=0)break;s.push(Math.min(cap,left));left-=cap}return s};
+function buildSVG(p,n,e){const s=shl(e),R=[72,96,118,138];let g='<svg viewBox="0 0 300 300" aria-hidden="true">';
+ s.forEach((c,i)=>{g+=`<circle cx="150" cy="150" r="${R[i]}" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>`;for(let k=0;k<c;k++){const a=(-90+k*360/c+i*17)*Math.PI/180;g+=eDot(150+R[i]*Math.cos(a),150+R[i]*Math.sin(a),6.5)}});
+ g+=nucG(150,150,p,n,{R:44,max:10});if(!p&&!n)g+='<text x="150" y="154" text-anchor="middle" font-size="11" fill="var(--muted)">nucleus</text>';return g+'</svg>'}
+let fb3=null;
+const nDone=()=>BCH.filter((b,i)=>S.m3.done[i]).length;
+const m3Done=()=>nDone()>=2;
+const chgT=q=>q===0?'0':(q>0?'+':MIN)+Math.abs(q);
+function m3(){const st=S.m3,ci=st.ch||0,[nm,z,a]=BCH[ci],p=st.p,n=st.n,e=st.e,q=p-e;
+ return `<section>${stageBar('m3')}<div class="shead"><div class="t"><p class="eyebrow">Part 3 · Build an atom · 3 min</p><h2>Atomic structure builder</h2><p>Build neutral atoms with the right numbers of protons, neutrons and electrons. Complete at least two challenges.</p></div></div>
+ <div class="tabs3" role="tablist">${BCH.map((b,i)=>`<button role="tab" data-bch="${i}" aria-selected="${ci===i}" style="--c:var(--accent)" class="${st.done[i]?'done':''}">Challenge ${i+1}<small> ${b[0]}${st.done[i]?' ✓':''}</small></button>`).join('')}</div>
+ <div class="card"><p class="lg">Build a neutral <b>${nm}</b> atom.</p>
+ <div class="bwrap"><div><div class="bfield"><div class="bz cloud" data-drop="cloud" tabindex="0" role="button" aria-label="Electron region: drop electrons here"><span class="bzl">electron region</span></div><div class="bz nuc" data-drop="nuc" tabindex="0" role="button" aria-label="Nucleus: drop protons and neutrons here"></div>${buildSVG(p,n,e)}</div>
+  <p class="small muted">Electrons are drawn in energy levels so they are easy to count.</p></div>
+  <div class="stack"><p class="small">Drag a particle into the atom, or tap a particle and then tap the nucleus or the electron region. You can also use the − and + buttons.</p>
+  <div class="pbins">${PK.map(t=>`<div class="pbin" data-card="${t}" tabindex="0" role="button" aria-label="${PART[t].n}, charge ${PART[t].chg}. Tap, then tap a region."><i style="--c:${PART[t].c}"></i><b>${PART[t].n}</b><span>${PART[t].chg}</span></div>`).join('')}</div>
+  <div class="cnt">${PK.map(t=>`<span><span class="pdot" style="--c:${PART[t].c}"></span>${PART[t].n}s</span><button data-adj="${t}" data-d="-1" aria-label="Remove a ${PNAME[t]}">−</button><b aria-live="polite">${st[t]}</b><button data-adj="${t}" data-d="1" aria-label="Add a ${PNAME[t]}">+</button>`).join('')}</div>
+  <div class="rdo"><div><span>Element</span><b class="${goA('el')?'pop':''}">${p?PT[p].name:'—'}</b></div><div><span>Atomic number</span><b>${p}</b></div><div><span>Mass number</span><b>${p+n}</b></div><div><span>Net charge</span><b>${chgT(q)}</b></div></div>
+  <p class="small">${p?`Symbol: <b>${PT[p].sym}-${p+n}</b> · ${q===0?'neutral atom':'an ion (protons ≠ electrons)'}`:'Add protons to choose the element.'}</p>
+  <div class="row"><button class="btn" id="chkAtom">✔ Check My Atom</button><button class="btn ghost sm" id="rstAtom">↺ Try Again</button><button class="btn ghost sm" id="hint3">💡 Hint</button></div>
+  <div aria-live="polite">${fb3?fbB(fb3):''}${st.hint?'<p class="hint"><b>Hint:</b> the number in the name is the mass number. Protons = atomic number (find it on the periodic table); neutrons = mass number − protons; electrons = protons.</p>':''}</div>
+  ${st.done[ci]?`<div class="xrev ${goA('ok3')?'pop':''}"><p class="fml">${nm}</p><p>Element: <b>${PT[z].name}</b> · Atomic Number: <b>${z}</b> · Mass Number: <b>${a}</b> · Charge: <b>0</b></p></div>`:''}</div></div></div>
+ <p class="small">Built: ${BCH.map((b,i)=>st.done[i]?`✓ ${b[0]}`:`○ ${b[0]}`).join(' · ')}</p>
+ ${m3Done()?`<div class="note"><b>✓ ${nDone()} atoms built.</b> ${nDone()<3?'The next stage is unlocked. Try the last challenge for extra practice.':'Every atom checked: protons set the element, protons + neutrons set the mass number.'}</div>`:''}${navBar('m3')}</section>`}
+function m3w(){const st=S.m3,rr=()=>show('m3',true);wireStage();
+ const add=(t,d,region)=>{if(region&&((t==='e'&&region==='nuc')||(t!=='e'&&region==='cloud'))){fb3=[false,t==='e'?'Electrons belong in the electron region, outside the nucleus.':`${PART[t].n}s belong in the nucleus.`];beep('no');rr();return}
+  const v=st[t]+d;if(v<0)return;if(v>CAP[t]){fb3=[false,`This builder allows up to ${CAP[t]} ${PNAME[t]}s.`];rr();return}const pp=st.p;st[t]=v;fb3=null;if(t==='p'&&pp!==st.p)lastAct='el';beep(d>0?'up':'down');save();rr();lastAct=null};
+ $$('[data-bch]').forEach(b=>b.onclick=()=>{st.ch=+b.dataset.bch;fb3=null;save();rr()});
+ wireDnD($('#views'),(c,to)=>{if(PK.includes(c))add(c,1,to)});
+ $$('.bz,.pbin').forEach(keyClick);
+ $$('[data-adj]').forEach(b=>b.onclick=()=>add(b.dataset.adj,+b.dataset.d));
+ $('#chkAtom').onclick=()=>{const ci=st.ch||0,[nm,z,a]=BCH[ci];
+  if(st.p!==z)fb3=[false,`Check the atomic number. The number of protons determines the element.${st.p?` (${st.p} protons makes ${PT[st.p].name}.)`:''}`];
+  else if(st.n!==a-z)fb3=[false,'Remember: Mass Number = Protons + Neutrons.'];
+  else if(st.e!==st.p)fb3=[false,'A neutral atom must have equal numbers of protons and electrons.'];
+  else{st.done[ci]=1;fb3=[true,`✓ Correct! ${z} protons + ${a-z} neutrons = mass number ${a}, and ${z} electrons balance ${z} protons.`];lastAct='ok3'}
+  beep(fb3[0]?'ok':'no');save();rr();lastAct=null};
+ $('#rstAtom').onclick=()=>{st.p=0;st.n=0;st.e=0;fb3=null;save();rr()};
+ $('#hint3').onclick=()=>{st.hint=1;save();rr()};wireNav()}
+
+/* ---------- Part 4: atomic number, mass number & isotopes ---------- */
+const ATOMS=[['Oxygen-16',8,16],['Aluminum-27',13,27],['Neon-20',10,20],['Carbon-14',6,14],['Magnesium-24',12,24],['Chlorine-35',17,35],['Potassium-39',19,39],['Calcium-40',20,40]];
+const FN={p:'protons',n:'neutrons',e:'electrons'};
+const ansOf=(z,a,f)=>f==='n'?a-z:z;
+const REL=(f,z,a)=>f==='p'?'Protons = Atomic Number.':f==='n'?`Neutrons = Mass Number − Atomic Number = ${a} − ${z}.`:'In a neutral atom, Electrons = Protons.';
+const ISOQ={q:'Why are these atoms the same element but different isotopes?',o:['Both have 6 protons, so both are carbon. They have different numbers of neutrons, so their mass numbers differ.','They have different numbers of protons, which makes them different isotopes.','Carbon-14 has more electrons, which makes its mass number larger.','Their mass numbers differ, so they are atoms of different elements.'],a:0,why:'Same number of protons = same element. Different numbers of neutrons = different isotopes with different mass numbers.',no:'Not quite. Count the protons in each nucleus first: are they the same or different?'};
+const intv=v=>{const s=String(v==null?'':v).trim();return /^\d+$/.test(s)?+s:NaN};
+function isoSVG(an){return `<svg viewBox="0 0 320 170" class="msvg" style="max-width:420px" role="img" aria-label="Carbon-12 nucleus with 6 protons and 6 neutrons beside a carbon-14 nucleus with 6 protons and 8 neutrons">${nucG(80,72,6,6,{R:34,max:11})}${nucG(240,72,6,8,{R:37,max:11,hlN:an?2:0,anim:goA('iso')})}
+ <text x="80" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Carbon-12</text><text x="80" y="154" text-anchor="middle" font-size="11" fill="var(--muted)">6 p⁺ · 6 n⁰ · 6 e⁻</text>
+ <text x="240" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Carbon-14</text><text x="240" y="154" text-anchor="middle" font-size="11" fill="var(--muted)">6 p⁺ · 8 n⁰ · 6 e⁻</text>
+ ${an?'<text x="240" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#d97706">+2 neutrons</text><text x="160" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="var(--pro)">same 6 protons</text>':''}</svg>`}
+function unkSVG(){return `<svg viewBox="0 0 240 150" class="msvg" style="max-width:260px" role="img" aria-label="Unknown neutral atom: 15 protons, 16 neutrons and 15 electrons">${cloudDef('gun')}<circle cx="120" cy="66" r="62" fill="url(#gun)"/>${nucG(120,66,15,16,{R:34,max:9})}<text x="120" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">15 p⁺ · 16 n⁰ · 15 e⁻</text></svg>`}
+const m4Done=()=>{const s=S.m4;return !!s.c1&&s.iso===ISOQ.a&&!!s.idOK};
+function m4(){const st=S.m4;if(!st.pick||!st.isoo){st.pick=shuf(8).slice(0,3);st.isoo=shuf(4);save()}const z=st.sel,E=z?PT[z]:null;
+ const errs=[];if(st.c1chk)st.pick.forEach((ai,r)=>{const [nm,zz,a]=ATOMS[ai];PK.forEach(f=>{if(intv(st.in[r+f])!==ansOf(zz,a,f))errs.push(`<li><b>${nm}, ${FN[f]}:</b> ${REL(f,zz,a)}</li>`)})});
+ const id=st.id,idv={el:['phosphorus','p'].includes(String(id.el||'').trim().toLowerCase()),z:intv(id.z)===15,a:intv(id.a)===31};
+ return `<section>${stageBar('m4')}<div class="shead"><div class="t"><p class="eyebrow">Part 4 · Atomic number, mass number &amp; isotopes · 3 min</p><h2>Count the particles</h2><p>Use the key relationships and the periodic table to find protons, neutrons and electrons.</p></div></div>
+ <div class="card"><h3>Key relationships</h3><div class="eqbox eq2"><p>Atomic Number = Number of Protons</p><p>Mass Number = Protons + Neutrons</p><p>Neutrons = Mass Number − Atomic Number</p><p>Neutral atom: Electrons = Protons</p></div>
+  <p class="small">The <b>decimal atomic mass</b> on the periodic table (for example Cl: 35.45) is a weighted average of all of the element’s isotopes. It is <b>not</b> the mass number of one atom. A mass number is always a whole number.</p></div>
+ <div class="card"><h3>Periodic table lookup</h3><p class="small">Click an element to see its atomic number.</p>${ptGrid({id:'pt4',sel:z})}
+  ${E?`<div class="pinfo"><p><b>${E.name} (${E.sym})</b> · Atomic number <b>${z}</b> → ${z} protons · Average atomic mass ${E.mass?E.mass+' u':'not listed'}</p><button class="btn sm" id="useEl">Use ${E.name} in Challenge 3</button></div>`:''}</div>
+ <div class="card"><h3>Challenge 1 · Complete the particle table</h3><p class="small">All atoms are neutral. Type whole numbers, then check.</p>
+  <div class="tblx"><table class="tbl4 ctab"><thead><tr><th>Atom</th><th>Atomic number</th><th>Mass number</th><th>Protons</th><th>Neutrons</th><th>Electrons</th></tr></thead><tbody>${st.pick.map((ai,r)=>{const [nm,zz,a]=ATOMS[ai];return `<tr><td><b>${nm}</b></td><td>${zz}</td><td>${a}</td>${PK.map(f=>{const key=r+f,v=st.in[key]==null?'':st.in[key],ok=st.c1chk?intv(v)===ansOf(zz,a,f):null;return `<td><input inputmode="numeric" data-in="${key}" data-key="in${key}" value="${esc(v)}" class="${ok===true?'ok':ok===false?'no':''}" aria-label="${nm}: ${FN[f]}"></td>`}).join('')}</tr>`}).join('')}</tbody></table></div>
+  <div class="row"><button class="btn" id="c1Chk">✔ Check answers</button><button class="btn ghost sm" id="c1New">🔀 New atoms</button></div>
+  <div aria-live="polite">${st.c1chk?(st.c1?fbB([true,'✓ All nine answers are correct.']):`<div class="fb no"><p style="margin:0">Check these:</p><ul>${errs.join('')}</ul></div>`):''}</div></div>
+ <div class="card"><h3>Challenge 2 · Compare isotopes</h3>${isoSVG(st.isoA)}<div class="row"><button class="btn sm" id="isoB">${st.isoA?'↺ Compare again':'🔍 Compare the nuclei'}</button></div>${mcq('iso',ISOQ,st.iso,st.isoo)}</div>
+ <div class="card"><h3>Challenge 3 · Identify the element</h3><div class="mgrid"><div>${unkSVG()}</div><div class="stack">
+  <label class="fld">1. Element name<input data-id="el" data-key="idel" value="${esc(id.el||'')}" class="${st.idChk?(idv.el?'ok':'no'):''}" autocomplete="off"></label>
+  <label class="fld">2. Atomic number<input data-id="z" data-key="idz" inputmode="numeric" value="${esc(id.z||'')}" class="${st.idChk?(idv.z?'ok':'no'):''}"></label>
+  <label class="fld">3. Mass number<input data-id="a" data-key="ida" inputmode="numeric" value="${esc(id.a||'')}" class="${st.idChk?(idv.a?'ok':'no'):''}"></label>
+  <div class="row"><button class="btn" id="idChk">✔ Check answer</button></div>
+  <div aria-live="polite">${st.idChk?(st.idOK?fbB([true,'✓ Phosphorus: atomic number 15, mass number 15 + 16 = 31 (phosphorus-31).']):fbB([false,[!idv.el&&'Element: an element is identified by its number of protons. Find atomic number 15 on the table.',!idv.z&&'Atomic number = number of protons.',!idv.a&&'Mass number = protons + neutrons.'].filter(Boolean).join(' ')])):''}</div></div></div></div>
+ <div aria-live="polite">${st.hint?'<p class="hint"><b>Hint:</b> read the atomic number from the table or the name’s element. Subtract it from the mass number to get neutrons. Isotopes keep the same protons.</p>':''}</div>
+ <div class="row"><button class="btn ghost sm" id="hint4">💡 Hint</button><button class="btn ghost sm" id="rst4">↺ Reset</button></div>
+ ${m4Done()?'<div class="note"><b>✓ Calculations complete.</b> Atomic number identifies the element; mass number counts protons + neutrons.</div>':'<p class="small muted">To finish: complete the particle table, answer the isotope question, and identify the element.</p>'}${navBar('m4')}</section>`}
+function m4w(){const st=S.m4,rr=()=>show('m4',true);wireStage();
+ $$('#pt4 [data-z]').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.z;save();rr()});
+ const ue=$('#useEl');if(ue)ue.onclick=()=>{st.id.el=PT[st.sel].name;st.idChk=0;save();rr()};
+ $$('[data-in]').forEach(i=>i.oninput=()=>{st.in[i.dataset.in]=i.value;save()});
+ $$('[data-in],[data-id]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(i.dataset.in!=null?$('#c1Chk'):$('#idChk')).click()}}));
+ $('#c1Chk').onclick=()=>{st.c1chk=1;st.c1=st.pick.every((ai,r)=>{const [,z,a]=ATOMS[ai];return PK.every(f=>intv(st.in[r+f])===ansOf(z,a,f))})?1:0;beep(st.c1?'ok':'no');save();rr()};
+ $('#c1New').onclick=()=>{st.pick=shuf(8).slice(0,3);st.in={};st.c1chk=0;save();rr()};
+ $('#isoB').onclick=()=>{st.isoA=1;lastAct='iso';beep('up');save();rr();lastAct=null};
+ $$('[data-q]').forEach(b=>b.onclick=()=>{st.iso=+b.dataset.i;beep(st.iso===ISOQ.a?'ok':'no');save();rr()});
+ $$('[data-id]').forEach(i=>i.oninput=()=>{st.id[i.dataset.id]=i.value;save()});
+ $('#idChk').onclick=()=>{const id=st.id;st.idChk=1;st.idOK=(['phosphorus','p'].includes(String(id.el||'').trim().toLowerCase())&&intv(id.z)===15&&intv(id.a)===31)?1:0;beep(st.idOK?'ok':'no');save();rr()};
+ $('#hint4').onclick=()=>{st.hint=1;save();rr()};$('#rst4').onclick=()=>{S.m4=DEF().m4;save();rr()};wireNav()}
+
+/* ---------- Part 5: Regents mastery challenge ---------- */
+const MQ=[{q:'Which scientist discovered the electron?',o:['Dalton','Thomson','Rutherford','Chadwick'],a:1,c:'hist',hint:'Think about the cathode ray tube experiment.',why:'Thomson’s cathode ray experiments revealed negatively charged particles: electrons (1897).'},
+ {q:'Which observation from Rutherford’s gold-foil experiment supported the conclusion that an atom is mostly empty space?',o:['Most alpha particles passed directly through the foil.','All alpha particles bounced backward.','Electrons moved between energy levels.','Neutrons were found in the nucleus.'],a:0,c:'hist',hint:'Which observation shows that nothing was in most particles’ way?',why:'If most alpha particles pass straight through, most of the atom must be empty space.'},
+ {q:'Which subatomic particle determines the identity of an element?',o:['Neutron','Proton','Electron','Electron cloud'],a:1,c:'part',hint:'Which particle count equals the atomic number?',why:'The number of protons (the atomic number) identifies the element.'},
+ {q:'Where are neutrons located in an atom?',o:['Electron cloud','Outer energy level','Nucleus','Outside the atom'],a:2,c:'part',hint:'Neutrons are heavy particles found with the protons.',why:'Neutrons and protons are both found in the nucleus.'},
+ {q:'An atom contains 15 protons, 16 neutrons, and 15 electrons. What is its mass number?',o:['15','16','30','31'],a:3,c:'mass',hint:'The mass number counts only the particles in the nucleus.',why:'Mass number = protons + neutrons = 15 + 16 = 31.'},
+ {q:'A neutral atom of aluminum-27 has an atomic number of 13. How many neutrons does it contain?',o:['13','14','27','40'],a:1,c:'mass',hint:'Neutrons = Mass Number − Atomic Number.',why:'Neutrons = 27 − 13 = 14.'},
+ {q:'Which statement correctly describes isotopes of the same element?',o:['They have different numbers of protons.','They have different atomic numbers.','They have the same number of protons but different numbers of neutrons.','They must have different numbers of electrons.'],a:2,c:'iso',hint:'Isotopes are the same element. What has to stay the same?',why:'Isotopes have the same number of protons (same element) but different numbers of neutrons.'},
+ {q:'Which atomic model describes electrons as occupying regions of probability rather than fixed circular paths?',o:['Solid Sphere Model','Plum Pudding Model','Bohr Model','Modern Quantum Model'],a:3,c:'hist',hint:'Which model replaced fixed circular paths with a cloud?',why:'The modern quantum (electron cloud) model describes electrons by probability.'}];
+const CON={hist:['Historical atomic models and the evidence behind them','m1','Part 1'],part:['Subatomic particles: charge, location and identity','m2','Part 2'],mass:['Atomic number, mass number and neutron calculations','m4','Part 4'],iso:['Isotopes','m4','Part 4']};
+const fin=(m,i)=>m.a[i]!=null&&(m.a[i]===MQ[i].a||!!m.r[i]);
+const perfOf=sc=>sc<=3?'Beginning':sc<=5?'Developing':sc<=7?'Approaching':'Proficient';
+const m5Done=()=>!!(S.m6.sub&&S.m6.res);
+function qOrd(){const m=S.m6;if(!Array.isArray(m.ord)||m.ord.length!==MQ.length){m.ord=MQ.map(q=>shuf(q.o.length));save()}return m.ord}
+function m5(){const ord=qOrd(),m=S.m6;m.r=m.r||{};m.w=m.w||{};const N=MQ.length,done=MQ.every((q,i)=>fin(m,i)),sc=MQ.filter((q,i)=>m.a[i]===q.a).length,ft=MQ.filter((q,i)=>m.a[i]===q.a&&!m.r[i]).length;
+ const miss=[...new Set(MQ.filter((q,i)=>!(m.a[i]===q.a&&!m.r[i])).map(q=>q.c))];
+ return `<section>${stageBar('m5')}<div class="shead"><div class="t"><p class="eyebrow">Part 5 · Regents mastery challenge · 3–5 min</p><h2>Regents-style practice</h2><p>Answer on your own. If you miss a question, you get one retry.</p></div></div>
+ ${MQ.map((q,i)=>{const a=m.a[i],f=fin(m,i),ok=a===q.a,retry=a!=null&&!f;
+  return `<div class="fq ${f?(ok?'ok':'no'):''}"><div class="qh"><span class="qn">${i+1}.</span>${f?`<span class="badge ${ok?'ok':'no'}">${ok?(m.r[i]?'correct on retry':'correct'):'incorrect'}</span>`:retry?'<span class="badge cur">one retry left</span>':''}</div><p>${q.q}</p>
+  <div class="stack" style="gap:4px">${ord[i].map((k,pos)=>{const wf=m.w[i]===k;return `<label class="opt ${f&&k===q.a?'right':''} ${(f&&k===a&&!ok)||wf?'wrong':''}"><input type="radio" name="mq${i}" data-mq="${i}" value="${k}" ${a===k?'checked':''} ${f||wf?'disabled':''}><span><b>${'ABCD'[pos]}.</b> ${q.o[k]}</span></label>`}).join('')}</div>
+  ${retry?`<p class="fb no">✗ Not quite. ${q.hint} Try once more.</p>`:f?(ok?`<p class="fb ok">✓ ${q.why}</p>`:`<p class="exp">The correct answer is <b>${'ABCD'[ord[i].indexOf(q.a)]}. ${q.o[q.a]}</b> ${q.why}</p>`):''}</div>`}).join('')}
+ ${done?`<div class="card donecard" role="status"><h3>Score: ${sc}/${N} (${Math.round(sc/N*100)}%)</h3><p>Performance level: <span class="lvl">${perfOf(sc)}</span></p><p class="small muted">Beginning 0–3 · Developing 4–5 · Approaching 6–7 · Proficient 8. ${ft} correct on the first try${sc>ft?`, ${sc-ft} after a retry`:''}.</p>
+  ${miss.length?`<p><b>Recommended review:</b></p><ul class="pts">${miss.map(c=>`<li>${CON[c][0]} <button class="btn ghost sm" data-go="${CON[c][1]}">Review ${CON[c][2]}</button></li>`).join('')}</ul>`:'<p><b>Recommendation:</b> no review needed. You answered every question correctly on the first try!</p>'}
+  <h3>Five major takeaways</h3><ol><li>Scientific atomic models changed as new experimental evidence became available.</li><li>Atoms contain protons, neutrons, and electrons.</li><li>The atomic number determines the identity of an element because it equals the number of protons.</li><li>The mass number equals the total number of protons and neutrons.</li><li>Isotopes are atoms of the same element with different numbers of neutrons.</li></ol>
+  <p class="final">Understanding atomic structure helps scientists explain the identity, mass, and behavior of elements.</p>
+  <div class="row"><button class="btn ghost" id="retryQ">↺ Retry</button><button class="btn" id="donePrint">🖨 Print / Save as PDF</button></div></div>`:''}${navBar('m5')}</section>`}
+function m5w(){const m=S.m6,rr=()=>show('m5',true);wireStage();
+ $$('[data-mq]').forEach(r=>r.onchange=()=>{const i=+r.dataset.mq,k=+r.value;if(fin(m,i))return;if(m.a[i]==null){m.a[i]=k;if(k!==MQ[i].a)m.w[i]=k}else{m.a[i]=k;m.r[i]=1}beep(k===MQ[i].a?'ok':'no');
+  if(MQ.every((q,j)=>fin(m,j))){m.res=MQ.map((q,j)=>({ok:m.a[j]===q.a,first:m.a[j]===q.a&&!m.r[j]}));m.sub=true;if(m.first==null)m.first=m.res.filter(x=>x.ok).length}save();rr()});
+ const rq=$('#retryQ');if(rq)rq.onclick=()=>{S.m6={a:{},r:{},w:{},sub:false,res:null,first:m.first,ord:MQ.map(q=>shuf(q.o.length))};save();rr();scrollTo(0,0)};
+ const dp=$('#donePrint');if(dp){dp.onclick=()=>{const b=document.getElementById('printBtn');if(b)b.click()};if(!m.doneSeen){m.doneSeen=1;save();dp.closest('.donecard').scrollIntoView({behavior:still()?'auto':'smooth',block:'center'})}}
+ wireNav()}
+function keyHTML(){return ''}
+function report(){const m=S.m6,res=m.res||[],sc=res.filter(r=>r.ok).length,ft=res.filter(r=>r.first).length,L=['','Beginning','Developing','Approaching','Proficient'][S.level];
+ return `Atomic Concepts Review: summary\nLevel: ${L}\nTime on task: ${Math.floor((S.t||0)/60)} min ${(S.t||0)%60} s\nPart 1 Atomic model timeline: ${m1Done()?'complete':'not finished'}\nPart 2 Subatomic particles: ${m2Done()?'complete':'not finished'}\nPart 3 Build an atom: ${nDone()}/3 atoms built\nPart 4 Calculations & isotopes: ${m4Done()?'complete':'not finished'}\nRegents challenge: ${sc}/8 (${Math.round(sc/8*100)}%) · ${perfOf(sc)} · ${ft}/8 on the first try${m.first!=null?` · first attempt ${m.first}/8`:''}`}
+
+/* ---------- navigation and module table ---------- */
+const STG=[['m1','Timeline'],['m2','Particles'],['m3','Build'],['m4','Isotopes'],['m5','Regents']];
+const ORD=['m1','m2','m3','m4','m5'];
+const LOCKED=k=>(k==='m4'||k==='m5')&&!m3Done();
+function navBar(k){const i=ORD.indexOf(k),pv=ORD[i-1],nx=ORD[i+1],lock=nx&&LOCKED(nx);return `<div class="nextbar">${pv?`<button class="btn ghost" data-nav="${pv}">◀ Back: ${STG[i-1][1]}</button>`:'<span></span>'}${nx&&!DONE[k]()?`<span class="small muted">${lock?'Build at least two atoms to unlock the next stage.':'Finish this part to earn the ✓.'}</span>`:''}${nx?`<button class="btn ${DONE[k]()&&!lock?'':'ghost'}" data-nav="${nx}" ${lock?'aria-disabled="true"':''}>${lock?'🔒 ':''}Next: ${STG[i+1][1]} ▶</button>`:''}</div>`}
+function wireNav(){$$('[data-nav]').forEach(b=>b.onclick=()=>{show(b.dataset.nav);scrollTo(0,0)})}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go],[data-nav]');if(!g)return;const k=g.dataset.go||g.dataset.nav;if(LOCKED(k)){e.stopPropagation();e.preventDefault();toast('🔒 Build at least two atoms in Part 3 to unlock this stage.')}},true);
+const MODSF=()=>[['m1','Atomic model timeline','2'],['m2','Subatomic particle explorer','2'],['m3','Build an atom','3'],['m4','Atomic number, mass number & isotopes','3'],['m5','Regents mastery challenge','3–5']];
+const MODS=MODSF();
+const LBL={m1:'1 · Timeline',m2:'2 · Particles',m3:'3 · Build',m4:'4 · Isotopes',m5:'5 · Regents'};
+const DONE={m1:m1Done,m2:m2Done,m3:m3Done,m4:m4Done,m5:m5Done};
+const VIEWS={m1:[m1,m1w],m2:[m2,m2w],m3:[m3,m3w],m4:[m4,m4w],m5:[m5,m5w]};
+
+window.PRINT_HOME='https://shiwnarainp.github.io/atomic-concepts-review-lesson/';
+
+/* ---------- chrome ---------- */
+const visMods=()=>MODSF();
+function refresh(){const vm=visMods();$('#rail').innerHTML=vm.map(([k,t,m])=>`<button data-go="${k}" aria-current="${S.view===k}" class="${DONE[k]()?'done':''}"><span class="n">${LBL[k]} · ${m} min${DONE[k]()?' ✓':''}</span><span class="t">${t}</span></button>`).join('');
+ const core=vm.filter(m=>m[0]!=='mx'),d=core.filter(([k])=>DONE[k]()).length;$('#progress').innerHTML=`<span class="lbl">Progress</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${core.length}" aria-valuenow="${d}" aria-label="Modules complete"><i style="width:${d/core.length*100}%"></i></div><span class="lbl">${d} of ${core.length} modules · ${S.mode===30?'30-min streamlined':'10–15 minute activity'}</span>`}
+function show(k,keep){if(!VIEWS[k]||(k==='mx'&&S.mode!==45))k='m1';if(k!==S.view){try{speechSynthesis.cancel()}catch(e){}}const y=scrollY,ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-key');S.view=k;save();$('#views').innerHTML=VIEWS[k][0]();VIEWS[k][1]();refresh();if(keep)scrollTo(0,y);if(fk){const el=document.querySelector(`#views [data-key="${CSS.escape(fk)}"]`);if(el)el.focus()}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const h=e.target.closest('[data-hint]');if(h){const p=$('#h-'+h.dataset.hint);if(p){p.hidden=!p.hidden;h.setAttribute('aria-expanded',String(!p.hidden));h.textContent=p.hidden?'Show hint':'Hide hint'}return}
+ const tm=e.target.closest('[data-term]');$$('.tip').forEach(x=>x.remove());if(tm){const d=document.createElement('div');d.className='tip';d.setAttribute('role','tooltip');d.textContent=GDEF[tm.dataset.term]||'';document.body.appendChild(d);const b=tm.getBoundingClientRect();d.style.left=Math.max(8,Math.min(innerWidth-296,b.left+scrollX))+'px';d.style.top=(b.bottom+scrollY+6)+'px'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.tip').forEach(x=>x.remove());const cp=document.getElementById('calcPanel');if(cp&&!cp.hidden)calcToggle(false)}});
+$('#modeSel').value=String(S.mode);$('#modeSel').onchange=e=>{S.mode=+e.target.value;save();show(S.view)};
+$('#lvlSel').value=String(S.level);$('#lvlSel').onchange=e=>{S.level=+e.target.value;save();show(S.view,true)};
+$('#glossBtn').onclick=()=>toggleGloss($('#gloss').hidden);
+if(!('speechSynthesis' in window))$('#readBtn').hidden=true;
+let readOn=false;try{readOn=localStorage.getItem('read-aloud')==='on'}catch(e){}const readNow=()=>{try{speechSynthesis.cancel();const t=$('#views .shead .t');if(t)speechSynthesis.speak(new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g,' ')))}catch(e){}};const applyRead=()=>{const b=$('#readBtn');b.textContent='Read aloud: '+(readOn?'on':'off');b.setAttribute('aria-pressed',String(readOn));b.setAttribute('aria-label','Read aloud is '+(readOn?'on':'off')+'. When on, each module’s introduction is read aloud.')};$('#readBtn').onclick=()=>{readOn=!readOn;try{localStorage.setItem('read-aloud',readOn?'on':'off')}catch(e){}applyRead();if(readOn)readNow();else{try{speechSynthesis.cancel()}catch(e){}}};applyRead();{const _show=show;show=function(k,keep){const pv=S.view;_show(k,keep);if(readOn&&S.view!==pv)setTimeout(readNow,60)}}
+const applyMotion=()=>{document.body.classList.toggle('still',S.still);$('#motionBtn').setAttribute('aria-pressed',String(S.still));$('#motionBtn').textContent='Reduce motion: '+(S.still?'on':'off')};
+$('#motionBtn').onclick=()=>{S.still=!S.still;save();applyMotion();show(S.view,true)};
+const hostTheme=document.documentElement.getAttribute('data-theme');
+const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
+let themePref='auto';try{const tp=localStorage.getItem('theme-pref');if(THEMES.includes(tp))themePref=tp}catch(e){}
+const applyTheme=()=>{const r=document.documentElement;if(themePref==='auto'){if(hostTheme!==null)r.setAttribute('data-theme',hostTheme);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',themePref);
+  const nx=THEMES[(THEMES.indexOf(themePref)+1)%3],b=$('#themeBtn');b.textContent='Theme: '+TNAME[themePref];
+  b.setAttribute('aria-label','Color theme: '+TNAME[themePref]+(themePref==='auto'?' (follows system setting)':'')+'. Activate to switch to '+TNAME[nx]+'.')};
+$('#themeBtn').onclick=()=>{themePref=THEMES[(THEMES.indexOf(themePref)+1)%3];try{localStorage.setItem('theme-pref',themePref)}catch(e){}applyTheme()};
+applyTheme();applyMotion();show(location.hash.slice(1)||S.view);
+
+/* ---------- printable lab report (shared) ---------- */
+const PRK='chem-student-info';
+function prInfo(){try{return JSON.parse(localStorage.getItem(PRK)||'{}')||{}}catch(e){return {}}}
+function prStore(o){try{localStorage.setItem(PRK,JSON.stringify(o))}catch(e){}}
+function prOpen(){const p=document.getElementById('prPanel'),i=prInfo();p.innerHTML=`<div class="row" style="justify-content:space-between"><h3>Print</h3><button class="btn ghost sm" id="prClose">Cancel</button></div>
+ <p class="small">Fill in your information, then choose <b>Print</b>. To submit online, pick <b>Save as PDF</b> as the printer, then upload the file.</p>
+ <div class="fields"><label class="fld">Name<input id="prName" autocomplete="name" value="${esc(i.name||S.name||'')}"></label><label class="fld">Class / period<input id="prPeriod" value="${esc(i.period||'')}"></label><label class="fld">Teacher<input id="prTeacher" value="${esc(i.teacher||'')}"></label></div>
+ <label class="small"><input type="checkbox" id="prAll" ${i.all===false?'':'checked'}> Include every module page (uncheck for a one-page summary)</label>
+ <div class="row"><button class="btn" id="prGo">🖨 Print / Save as PDF</button><span class="small fb no" id="prMsg"></span></div>`;
+ p.hidden=false;document.getElementById('printBtn').setAttribute('aria-expanded','true');document.getElementById('prName').focus();
+ document.getElementById('prClose').onclick=prCloseP;document.getElementById('prGo').onclick=prGo}
+function prCloseP(){const p=document.getElementById('prPanel');p.hidden=true;document.getElementById('printBtn').setAttribute('aria-expanded','false')}
+function prBuild(o){const snap=JSON.stringify(S),vis=visMods(),L=['','Beginning','Developing','Approaching','Proficient'][S.level]||'';
+ const rows=vis.map(([k,t],i)=>`<tr><td>${typeof LBL!=='undefined'&&LBL[k]?LBL[k]:(k==='mx'?'Extension':'Module '+(i+1))}</td><td>${t}</td><td>${DONE[k]()?'✓ Complete':'Not yet'}</td></tr>`).join('');
+ const done=vis.filter(([k])=>k!=='mx'&&DONE[k]()).length,core=vis.filter(([k])=>k!=='mx').length;
+ let rep='';try{if(S.m6&&S.m6.sub&&typeof report==='function')rep=report()}catch(e){}
+ let body='';if(o.all){if(typeof printBody==='function'){try{body=printBody()}catch(e){body='<p>(Could not print the diagrams.)</p>'}}
+  else vis.forEach(([k,t],i)=>{try{body+=`<section class="pr-mod"><p class="pr-tag">${esc(document.title)} · ${k==='mx'?'Extension':'Module '+(i+1)}: ${esc(t)} · ${esc(o.name||'')}</p>${VIEWS[k][0]()}</section>`}catch(e){body+=`<section class="pr-mod"><p>(Could not print ${esc(t)}.)</p></section>`}})}
+ S=JSON.parse(snap);
+ const d=new Date(),date=d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="pr-cover"><p class="pr-tag">Regents Chemistry</p><h1>${esc(document.title)}: Lab Report</h1>
+ <table class="pr-info"><tr><th>Name</th><td>${esc(o.name)||'&nbsp;'}</td><th>Class / period</th><td>${esc(o.period)||'&nbsp;'}</td></tr><tr><th>Date</th><td>${date}</td><th>Teacher</th><td>${esc(o.teacher)||'&nbsp;'}</td></tr></table>
+ <p><b>Modules complete:</b> ${done} of ${core} · Level: ${L} · ${S.mode===30?'30-minute':'full-length'} plan</p>
+ <table class="pr-status"><thead><tr><th>#</th><th>Module</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+ <h2>Assessment results</h2>${rep?`<pre class="pr-rep">${esc(rep)}</pre>`:'<p>The final assessment has not been submitted yet.</p>'}
+ <p class="pr-sign">Student signature: ______________________________</p></div>${body}`}
+function prGo(){const name=document.getElementById('prName').value.trim(),period=document.getElementById('prPeriod').value.trim(),teacher=document.getElementById('prTeacher').value.trim(),all=document.getElementById('prAll').checked;
+ if(!name){document.getElementById('prMsg').textContent='Please enter your name first.';document.getElementById('prName').focus();return}
+ prStore({name,period,teacher,all});S.name=name;save();
+ let out=document.getElementById('printReport');if(!out){out=document.createElement('div');out.id='printReport';document.body.appendChild(out)}
+ out.innerHTML=prBuild({name,period,teacher,all});show(S.view,true);
+ const root=document.documentElement,prevTheme=root.getAttribute('data-theme');root.setAttribute('data-theme','light');document.body.classList.add('printing');
+ const done=()=>{document.body.classList.remove('printing');if(prevTheme===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prevTheme);window.removeEventListener('afterprint',done)};
+ window.addEventListener('afterprint',done);prCloseP();setTimeout(()=>{let opened=false;const bp=()=>{opened=true};window.addEventListener('beforeprint',bp);const t0=Date.now();let err=false;try{window.print()}catch(e){err=true}const el=Date.now()-t0;setTimeout(()=>{window.removeEventListener('beforeprint',bp);if(err||(!opened&&el<250)){done();prBlocked()}else if(!window.matchMedia||!matchMedia('print').matches)done()},500)},60)}
+function prBlocked(){let n=document.getElementById('prBlocked');if(!n){n=document.createElement('div');n.id='prBlocked';n.setAttribute('role','alert');n.className='prblocked';document.body.appendChild(n)}const home=window.PRINT_HOME||'';n.innerHTML=`<b>Printing is blocked in this window.</b> This page is open inside a preview frame that doesn’t allow printing. ${home?`Open the lab on its website: <a href="${home}" target="_blank" rel="noopener">${home}</a>, then press <b>PRINT</b> again.`:'Open the lab from its website link (the one your teacher shared), then press <b>PRINT</b> again.'} Your work is saved in this browser.<button type="button" class="btn ghost sm" id="prBlockedX" aria-label="Close message">✕</button>`;n.hidden=false;document.getElementById('prBlockedX').onclick=()=>{n.hidden=true}}
+document.getElementById('printBtn').onclick=()=>{const p=document.getElementById('prPanel');if(p.hidden)prOpen();else prCloseP()};
+})();
+</script>
+
+</body>
+</html>
